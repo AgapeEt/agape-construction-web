@@ -6,7 +6,10 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-coverflow';
 
+const PLACEHOLDER = '/logo-emblem.png';
+
 export default function ProjectsCarousel({ sectors, onExplore }) {
+  const displaySectors = sectors.filter((s) => s.image !== PLACEHOLDER);
   return (
     <section className="projects-carousel-section">
       <div className="section-header">
@@ -24,16 +27,16 @@ export default function ProjectsCarousel({ sectors, onExplore }) {
         centeredSlides={true}
         slidesPerView="auto"
         loop={true}
-        autoplay={{ delay: 3500, disableOnInteraction: true }}
+        autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
         coverflowEffect={{ rotate: 35, stretch: 0, depth: 180, modifier: 1, slideShadows: true }}
         navigation={true}
         pagination={{ clickable: true }}
         className="projects-swiper"
       >
-        {sectors.map((sector) => (
+        {displaySectors.map((sector) => (
           <SwiperSlide key={sector.id} className="project-slide">
             <div className="project-slide-inner" onClick={() => onExplore(sector)}>
-              <img src={sector.image} alt={sector.title} className="project-slide-img" />
+              <img src={sector.image} alt={sector.title} className="project-slide-img" loading="lazy" />
               <div className="project-slide-overlay">
                 <h3>{sector.title}</h3>
                 <span className="project-slide-cta">

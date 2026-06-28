@@ -1,13 +1,14 @@
 import { useRef } from 'react';
 
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 export default function TiltCard({ children, className, onClick }) {
   const ref = useRef(null);
 
   const onMouseMove = (e) => {
     const el = ref.current;
     if (!el) return;
-    // Skip tilt on touch / no-hover devices so taps don't leave it skewed
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (!canHover) return;
     const { top, left, width, height } = el.getBoundingClientRect();
     const rx = ((e.clientY - top) / height - 0.5) * -20;
     const ry = ((e.clientX - left) / width - 0.5) * 20;

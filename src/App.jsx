@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import SectorSection from './components/SectorSection';
@@ -14,7 +14,8 @@ import AboutVisual from './components/AboutVisual';
 function App() {
   const [currentTab, setCurrentTab] = useState('home');
   const [selectedSector, setSelectedSector] = useState(null);
-  const [formStatus, setFormStatus] = useState('idle'); // idle | success | error
+  const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
+  const formResetTimer = useRef(null);
 
   // Auto scroll to top on tab changes or sector selection
   useEffect(() => {
@@ -45,12 +46,17 @@ function App() {
       if (data.success) {
         setFormStatus('success');
         form.reset();
-        setTimeout(() => setFormStatus('idle'), 6000);
+        clearTimeout(formResetTimer.current);
+        formResetTimer.current = setTimeout(() => setFormStatus('idle'), 6000);
       } else {
         setFormStatus('error');
+        clearTimeout(formResetTimer.current);
+        formResetTimer.current = setTimeout(() => setFormStatus('idle'), 6000);
       }
     } catch {
       setFormStatus('error');
+      clearTimeout(formResetTimer.current);
+      formResetTimer.current = setTimeout(() => setFormStatus('idle'), 6000);
     }
   };
 
@@ -177,7 +183,7 @@ function App() {
                     <TiltCard key={sector.id} className="grid-sector-card" onClick={() => handleExploreSector(sector)}>
                       <div className="grid-card-index">{(index + 1).toString().padStart(2, '0')}</div>
                       <h3>{sector.title}</h3>
-                      <p>{sector.description.substring(0, 110)}...</p>
+                      <p>{sector.description.length > 110 ? sector.description.substring(0, 110) + '…' : sector.description}</p>
 
                       <div className="grid-card-specs">
                         {Object.entries(sector.specs).slice(0, 2).map(([key, val]) => (
