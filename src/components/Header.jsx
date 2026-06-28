@@ -4,6 +4,7 @@ import { CONTACT } from '../data/contact';
 
 export default function Header({ currentTab, setCurrentTab }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   // Initialise from the attribute the inline index.html script already set.
   const [theme, setTheme] = useState(
     () => document.documentElement.getAttribute('data-theme') || 'light'
@@ -22,6 +23,13 @@ export default function Header({ currentTab, setCurrentTab }) {
     }
   }, [theme]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
 
   const navItems = [
@@ -38,8 +46,10 @@ export default function Header({ currentTab, setCurrentTab }) {
 
   const ThemeIcon = theme === 'dark' ? Sun : Moon;
 
+  const isTransparent = currentTab === 'home' && !scrolled;
+
   return (
-    <header className="site-header">
+    <header className={`site-header ${isTransparent ? 'header-transparent' : 'header-solid'}`}>
       <div className="header-container">
         {/* Logo */}
         <div className="header-logo" onClick={() => handleNavClick('home')}>
@@ -57,10 +67,6 @@ export default function Header({ currentTab, setCurrentTab }) {
               {item.label}
             </button>
           ))}
-          <a href={CONTACT.phoneHref} className="header-cta-btn">
-            <Phone size={16} />
-            <span>Call Us</span>
-          </a>
           <button
             className="theme-toggle-btn"
             onClick={toggleTheme}

@@ -30,7 +30,7 @@ export default function SectorSection({ sector, index, onExplore }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -56,15 +56,6 @@ export default function SectorSection({ sector, index, onExplore }) {
           ))}
         </ul>
 
-        <div className="sector-specs-grid">
-          {Object.entries(sector.specs).map(([key, val]) => (
-            <div key={key} className="sector-spec-card">
-              <span className="spec-label">{key}</span>
-              <span className="spec-value">{val}</span>
-            </div>
-          ))}
-        </div>
-
         <button 
           onClick={() => onExplore(sector)} 
           className="btn-explore-projects"
@@ -77,29 +68,37 @@ export default function SectorSection({ sector, index, onExplore }) {
       {/* Image Column — real image if available, styled fallback if not */}
       <div className="sector-image-col">
         <div className="sector-real-image-container" onClick={() => onExplore(sector)}>
-          {sector.image && !imgError ? (
-            <img
-              src={sector.image}
-              alt={sector.title}
-              className="sector-real-image"
-              onError={() => setImgError(true)}
+          <svg className="sector-runner-svg" aria-hidden="true">
+            <rect className="sector-runner-rect" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="8"
+              fill="none" stroke="rgba(255,140,40,1)" strokeWidth="3" strokeLinecap="round"
+              pathLength="1000" strokeDasharray="500 500"
             />
-          ) : (
-            <div className="placeholder-content">
-              <IconComponent className="placeholder-icon-large" />
-              <h3 className="placeholder-title">{sector.title}</h3>
-              <p className="placeholder-subtitle">Agape Construction P.L.C. Portfolio</p>
+          </svg>
+          <div className="sector-image-inner">
+            {sector.image && !imgError ? (
+              <img
+                src={sector.image}
+                alt={sector.title}
+                className="sector-real-image"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <div className="placeholder-content">
+                <IconComponent className="placeholder-icon-large" />
+                <h3 className="placeholder-title">{sector.title}</h3>
+                <p className="placeholder-subtitle">Agape Construction P.L.C. Portfolio</p>
+              </div>
+            )}
+
+            {/* Accent decoration overlays */}
+            <div className="image-bracket-accent top-right-bracket"></div>
+            <div className="image-bracket-accent bottom-left-bracket"></div>
+
+            {/* Hover overlay */}
+            <div className="image-hover-overlay">
+              <Eye size={32} className="eye-hover-icon" />
+              <span>View Technical Details</span>
             </div>
-          )}
-
-          {/* Accent decoration overlays */}
-          <div className="image-bracket-accent top-right-bracket"></div>
-          <div className="image-bracket-accent bottom-left-bracket"></div>
-
-          {/* Hover overlay */}
-          <div className="image-hover-overlay">
-            <Eye size={32} className="eye-hover-icon" />
-            <span>View Technical Details</span>
           </div>
         </div>
       </div>
