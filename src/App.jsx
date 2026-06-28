@@ -85,9 +85,6 @@ function App() {
                   <div className="section-header">
                     <span className="section-tag">AGAPE CORE PORTFOLIO</span>
                     <h2 className="section-title">High-End Finishing Sectors</h2>
-                    <p className="section-subtitle">
-                      Explore our 8 specialized services. Click any sector to view technical details, approved material schedules, and performance specifications.
-                    </p>
                   </div>
 
                   <div className="sectors-container">

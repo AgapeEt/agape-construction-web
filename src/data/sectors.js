@@ -1,7 +1,52 @@
 export const sectorsData = [
   {
+    id: 'facade-cladding',
+    image: '/sectors/Project_01_Exterior_Facades_Cladding/sector-facades.jpg',
+    icon: 'FileCode',
+    title: 'Exterior Facades & Cladding',
+    description: 'High-end external finishes that provide weather protection and architectural elegance. We install stone veneers, Alucobond panels, and external insulation finishing systems (EIFS).',
+    highlights: [
+      'External thermal insulation composites (EIFS) with acrylic renders',
+      'Natural stone wall cladding (travertine, granite, slate) with mechanical anchors',
+      'Aluminium Composite Panels (ACP) and high-pressure laminates (HPL)',
+      'Weather-resistant, crack-bridging exterior plaster coats'
+    ],
+    specs: {
+      'Thermal Conductivity': '0.034 W/mK (Insulation)',
+      'Wind Load Anchor': 'Tested up to 3.5 kPa',
+      'Water Absorption': '<0.1 kg/m² (Waterproof render)',
+      'Crack Elasticity': 'Bridging up to 1.5mm cracks'
+    },
+    technicalScope: [
+      {
+        title: 'Structural Anchor Grid',
+        details: 'Assembling heavy-duty aluminium support rails fixed directly to the concrete columns with chemical anchors.'
+      },
+      {
+        title: 'Insulation Wrap',
+        details: 'Installing high-density stone wool boards mechanically pinned to the brickwork to achieve continuous insulation.'
+      },
+      {
+        title: 'Cladding Panel Fitting',
+        details: 'Mounting facade sheets or stone tiles with stainless steel brackets, leaving ventilated air gaps behind panels.'
+      }
+    ],
+    metrics: {
+      'Weather Protection': 95,
+      'Thermal Performance': 92,
+      'Structural Load': 90,
+      'UV Resistance': 97
+    },
+    materials: [
+      'Exterior Stone Wool Insulation (Rockwool)',
+      'Natural Travertine & Granite Veneer Slabs',
+      'Aluminium Composite Panels (Alucobond)',
+      'Silicone Render Finish Coats (Sto / Terraco)'
+    ]
+  },
+  {
     id: 'drywall-plastering',
-    image: '/sector-drywall.png',
+    image: '/sectors/Project_02_Drywall_Plastering/sector-drywall.png',
     icon: 'Layers',
     title: 'Drywall & Architectural Plastering',
     description: 'We deliver smooth surfaces and durable wall systems. This includes high-grade drywall systems, acoustic partitions, and luxury plaster finishes like Venetian stucco and micro-cement.',
@@ -46,7 +91,7 @@ export const sectorsData = [
   },
   {
     id: 'ceiling-systems',
-    image: '/sector-ceiling.png',
+    image: '/sectors/Project_03_Suspended_Ceilings/sector-ceiling.png',
     icon: 'Layout',
     title: 'Bespoke Suspended Ceilings',
     description: 'Specialized ceiling designs combining acoustic performance, thermal control, and high aesthetic value. We install plasterboard ceilings with custom light coves and acoustic grids.',
@@ -91,7 +136,7 @@ export const sectorsData = [
   },
   {
     id: 'tiling-flooring',
-    image: '/sector-flooring.png',
+    image: '/sectors/Project_04_Luxury_Flooring_Tiling/sector-flooring.png',
     icon: 'Columns',
     title: 'Luxury Flooring & Tiling',
     description: 'Precision laying of high-end tiling and flooring solutions. We work with marble slabs, large-format porcelain tiles, mosaic patterns, hardwood, and self-leveling floors.',
@@ -136,7 +181,7 @@ export const sectorsData = [
   },
   {
     id: 'custom-joinery',
-    image: '/sector-joinery.png',
+    image: '/sectors/Project_05_Custom_Joinery_Millwork/sector-joinery.png',
     icon: 'HardHat',
     title: 'Custom Joinery & Millwork',
     description: 'Bespoke woodwork designed and installed to integrate with the wall systems. We supply and fix high-quality doors, custom architraves, premium wall paneling, and cabinets.',
@@ -181,7 +226,7 @@ export const sectorsData = [
   },
   {
     id: 'painting-decorating',
-    image: '/sector-painting.png',
+    image: '/sectors/Project_06_Painting_Wallcoverings/sector-painting.png',
     icon: 'Brush',
     title: 'Precision Painting & Wallcoverings',
     description: 'The final decorative layers that define the project ambiance. We execute airless paint spraying, textured painting, wallpaper installation, and acoustic fabric paneling.',
@@ -222,51 +267,6 @@ export const sectorsData = [
       'High-grade Acrylic Wall Primers',
       'Imported Textile & Vinyl Wallpapers',
       'Sound-absorbing Wall Fabrics'
-    ]
-  },
-  {
-    id: 'facade-cladding',
-    image: '/sector-facades.jpg',
-    icon: 'FileCode',
-    title: 'Exterior Facades & Cladding',
-    description: 'High-end external finishes that provide weather protection and architectural elegance. We install stone veneers, Alucobond panels, and external insulation finishing systems (EIFS).',
-    highlights: [
-      'External thermal insulation composites (EIFS) with acrylic renders',
-      'Natural stone wall cladding (travertine, granite, slate) with mechanical anchors',
-      'Aluminium Composite Panels (ACP) and high-pressure laminates (HPL)',
-      'Weather-resistant, crack-bridging exterior plaster coats'
-    ],
-    specs: {
-      'Thermal Conductivity': '0.034 W/mK (Insulation)',
-      'Wind Load Anchor': 'Tested up to 3.5 kPa',
-      'Water Absorption': '<0.1 kg/m² (Waterproof render)',
-      'Crack Elasticity': 'Bridging up to 1.5mm cracks'
-    },
-    technicalScope: [
-      {
-        title: 'Structural Anchor Grid',
-        details: 'Assembling heavy-duty aluminium support rails fixed directly to the concrete columns with chemical anchors.'
-      },
-      {
-        title: 'Insulation Wrap',
-        details: 'Installing high-density stone wool boards mechanically pinned to the brickwork to achieve continuous insulation.'
-      },
-      {
-        title: 'Cladding Panel Fitting',
-        details: 'Mounting facade sheets or stone tiles with stainless steel brackets, leaving ventilated air gaps behind panels.'
-      }
-    ],
-    metrics: {
-      'Weather Protection': 95,
-      'Thermal Performance': 92,
-      'Structural Load': 90,
-      'UV Resistance': 97
-    },
-    materials: [
-      'Exterior Stone Wool Insulation (Rockwool)',
-      'Natural Travertine & Granite Veneer Slabs',
-      'Aluminium Composite Panels (Alucobond)',
-      'Silicone Render Finish Coats (Sto / Terraco)'
     ]
   },
   {
