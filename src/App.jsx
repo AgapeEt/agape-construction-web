@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Intro from './components/Intro';
 import SectorSection from './components/SectorSection';
 import SectorDetail from './components/SectorDetail';
 import Footer from './components/Footer';
@@ -12,10 +13,15 @@ import ProjectsCarousel from './components/ProjectsCarousel';
 import AboutVisual from './components/AboutVisual';
 
 function App() {
+  const [introDone, setIntroDone] = useState(false);
   const [currentTab, setCurrentTab] = useState('home');
   const [selectedSector, setSelectedSector] = useState(null);
   const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
   const formResetTimer = useRef(null);
+
+  const handleIntroComplete = () => {
+    setIntroDone(true);
+  };
 
   // Auto scroll to top on tab changes or sector selection
   useEffect(() => {
@@ -62,6 +68,7 @@ function App() {
 
   return (
     <>
+      {!introDone && <Intro onComplete={handleIntroComplete} />}
       <Header currentTab={currentTab} setCurrentTab={(tab) => { setCurrentTab(tab); setSelectedSector(null); }} />
 
       <main className="main-content">

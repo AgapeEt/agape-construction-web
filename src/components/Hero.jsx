@@ -1,35 +1,49 @@
-import { useRef, useLayoutEffect } from 'react';
+import { useRef, useLayoutEffect, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const SLIDES = [
+  { src: '/sectors/Project_01_Exterior_Facades_Cladding/sector-facades.jpg',  label: 'Exterior Facades & Cladding' },
+  { src: '/sectors/Project_02_Drywall_Plastering/sector-drywall.png',          label: 'Drywall & Architectural Plastering' },
+  { src: '/sectors/Project_03_Suspended_Ceilings/sector-ceiling.png',          label: 'Bespoke Suspended Ceilings' },
+  { src: '/sectors/Project_04_Luxury_Flooring_Tiling/sector-flooring.png',     label: 'Luxury Flooring & Tiling' },
+  { src: '/sectors/Project_05_Custom_Joinery_Millwork/sector-joinery.png',     label: 'Custom Joinery & Millwork' },
+  { src: '/sectors/Project_06_Painting_Wallcoverings/sector-painting.png',     label: 'Precision Painting & Wallcoverings' },
+];
+
+const INTERVAL = 4500;
+
 export default function Hero({ onExploreClick }) {
   const rootRef = useRef(null);
+  const [current, setCurrent] = useState(0);
+  const [prev, setPrev] = useState(null);
 
+  // Auto-advance slideshow
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((c) => {
+        setPrev(c);
+        return (c + 1) % SLIDES.length;
+      });
+    }, INTERVAL);
+    return () => clearInterval(timer);
+  }, []);
+
+  // GSAP intro + parallax
   useLayoutEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
 
     const ctx = gsap.context((self) => {
       const q = self.selector;
-
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from(q('.hero-eyebrow'), { y: 20, opacity: 0, duration: 0.8 })
-        .from(q('.hero-display-line'), { y: 80, opacity: 0, duration: 1.1, stagger: 0.18 }, '-=0.3')
-        .from(q('.hero-bottom-bar'), { y: 24, opacity: 0, duration: 0.8 }, '-=0.4');
-
-      gsap.to(q('.hero-bg-img'), {
-        yPercent: 18,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
+      tl.from(q('.hero-headline'), { y: 50, opacity: 0, duration: 1.2 })
+        .from(q('.hero-slide-label'), { y: 20, opacity: 0, duration: 0.8 }, '-=0.6')
+        .from(q('.hero-cta-bottom-right'), { y: 20, opacity: 0, duration: 0.7 }, '-=0.5')
+        .from(q('.hero-scroll-hint'), { opacity: 0, duration: 0.8 }, '-=0.3');
     }, rootRef);
 
     return () => ctx.revert();
@@ -37,23 +51,60 @@ export default function Hero({ onExploreClick }) {
 
   return (
     <section className="hero-section" ref={rootRef}>
-      <div className="hero-bg-wrap">
-        <img
-          src="/sectors/Project_01_Exterior_Facades_Cladding/sector-facades.jpg"
-          alt=""
-          className="hero-bg-img"
-        />
-      </div>
+
+      {/* Slideshow layers */}
+      {SLIDES.map((slide, i) => (
+        <div
+          key={slide.src}
+          className={`hero-slide ${i === current ? 'hero-slide--active' : ''} ${i === prev ? 'hero-slide--prev' : ''}`}
+        >
+          <img src={slide.src} alt={slide.label} className="hero-bg-img" />
+        </div>
+      ))}
 
       <div className="hero-grad-top"></div>
       <div className="hero-grad-bottom"></div>
 
+      {/* Centre headline */}
+      <div className="hero-center-content">
+        <p className="hero-headline">
+          <span className="hero-headline-top">Premium Building</span>
+          <span className="hero-headline-main">FINISHING CONTRACTOR</span>
+        </p>
+      </div>
+
+      {/* Current slide label — bottom left */}
+      <div className="hero-slide-label">
+        <span className="hero-slide-num">{String(current + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</span>
+        <span className="hero-slide-name">{SLIDES[current].label}</span>
+      </div>
+
+      {/* Dot indicators */}
+      <div className="hero-dots">
+        {SLIDES.map((_, i) => (
+          <button
+            key={i}
+            className={`hero-dot ${i === current ? 'active' : ''}`}
+            onClick={() => { setPrev(current); setCurrent(i); }}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* Explore button — bottom right */}
       <div className="hero-cta-bottom-right">
         <button onClick={onExploreClick} className="hero-cta-link">
           <span>Explore Services</span>
           <ArrowUpRight size={16} />
         </button>
       </div>
+
+      {/* Scroll hint — bottom centre */}
+      <div className="hero-scroll-hint">
+        <span>Scroll</span>
+        <ChevronDown size={16} className="hero-scroll-icon" />
+      </div>
+
     </section>
   );
 }
