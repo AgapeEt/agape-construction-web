@@ -13,7 +13,14 @@ import ProjectsCarousel from './components/ProjectsCarousel';
 import AboutVisual from './components/AboutVisual';
 import Reveal from './components/Reveal';
 import CountUp from './components/CountUp';
+import CustomCursor from './components/CustomCursor';
+import Marquee from './components/Marquee';
+import Magnetic from './components/Magnetic';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const [introDone, setIntroDone] = useState(false);
@@ -34,6 +41,9 @@ function App() {
 
     const lenis = new Lenis({ duration: 1.15 });
     lenisRef.current = lenis;
+
+    // Keep GSAP scroll-driven animations in step with the smoothed scroll
+    lenis.on('scroll', ScrollTrigger.update);
 
     let rafId;
     const raf = (time) => {
@@ -99,6 +109,8 @@ function App() {
   return (
     <>
       {!introDone && <Intro onComplete={handleIntroComplete} />}
+      <CustomCursor />
+      <div className="grain-overlay" aria-hidden="true"></div>
       <Header currentTab={currentTab} setCurrentTab={(tab) => { setCurrentTab(tab); setSelectedSector(null); }} />
 
       <main className="main-content">
@@ -164,6 +176,9 @@ function App() {
                   </div>
                 </section>
 
+                {/* Scrolling services marquee */}
+                <Marquee />
+
                 {/* About Section Teaser */}
                 <section id="about-us" className="about-teaser-section band band-light">
                   <div className="teaser-grid">
@@ -188,10 +203,12 @@ function App() {
                           </div>
                         </div>
                       </div>
-                      <button onClick={() => setCurrentTab('about')} className="btn-primary" style={{ marginTop: '24px' }}>
-                        <span>Read Our Full Profile</span>
-                        <ArrowRight size={16} />
-                      </button>
+                      <Magnetic>
+                        <button onClick={() => setCurrentTab('about')} className="btn-primary" style={{ marginTop: '24px' }}>
+                          <span>Read Our Full Profile</span>
+                          <ArrowRight size={16} />
+                        </button>
+                      </Magnetic>
                     </div>
 
                     <div className="teaser-image-col">

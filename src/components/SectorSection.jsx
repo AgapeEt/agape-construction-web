@@ -1,6 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { CheckCircle2, ArrowRight, Eye, Layers, Layout, Columns, HardHat, Brush, FileCode, Lightbulb, GalleryVertical } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Reveal from './Reveal';
+import Magnetic from './Magnetic';
+
+gsap.registerPlugin(ScrollTrigger);
 
 // Map icon string name to component — decoupled from index, driven by sector data
 const ICON_MAP = {
@@ -18,6 +23,7 @@ export default function SectorSection({ sector, index, onExplore }) {
   const isEven = index % 2 === 0;
   const [imgError, setImgError] = useState(false);
   const sectionRef = useRef(null);
+  const imgWrapRef = useRef(null);
 
   const IconComponent = ICON_MAP[sector.icon] || HardHat;
 
@@ -36,6 +42,32 @@ export default function SectorSection({ sector, index, onExplore }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // Scroll parallax — the photo drifts slower than the page inside its frame
+  useEffect(() => {
+    const wrap = imgWrapRef.current;
+    if (!wrap) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const tween = gsap.fromTo(
+      wrap,
+      { yPercent: -6 },
+      {
+        yPercent: 6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      }
+    );
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, [imgError]);
 
   return (
     <section ref={sectionRef} className={`sector-section sector-parallax ${isEven ? 'layout-even' : 'layout-odd'}`}>
@@ -57,13 +89,15 @@ export default function SectorSection({ sector, index, onExplore }) {
           ))}
         </ul>
 
-        <button 
-          onClick={() => onExplore(sector)} 
-          className="btn-explore-projects"
-        >
-          <span>Explore Projects &amp; Specs</span>
-          <ArrowRight size={16} />
-        </button>
+        <Magnetic>
+          <button
+            onClick={() => onExplore(sector)}
+            className="btn-explore-projects"
+          >
+            <span>Explore Projects &amp; Specs</span>
+            <ArrowRight size={16} />
+          </button>
+        </Magnetic>
       </div>
 
       {/* Image Column — real image if available, styled fallback if not */}
@@ -77,12 +111,14 @@ export default function SectorSection({ sector, index, onExplore }) {
           </svg>
           <div className="sector-image-inner">
             {sector.image && !imgError ? (
-              <img
-                src={sector.image}
-                alt={sector.title}
-                className="sector-real-image"
-                onError={() => setImgError(true)}
-              />
+              <div className="sector-img-parallax" ref={imgWrapRef}>
+                <img
+                  src={sector.image}
+                  alt={sector.title}
+                  className="sector-real-image"
+                  onError={() => setImgError(true)}
+                />
+              </div>
             ) : (
               <div className="placeholder-content">
                 <IconComponent className="placeholder-icon-large" />

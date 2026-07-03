@@ -2,6 +2,7 @@ import { useRef, useLayoutEffect, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import Magnetic from './Magnetic';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,10 +94,12 @@ export default function Hero({ onExploreClick }) {
 
       {/* Explore button — bottom right */}
       <div className="hero-cta-bottom-right">
-        <button onClick={onExploreClick} className="hero-cta-link">
-          <span>Explore Services</span>
-          <ArrowUpRight size={16} />
-        </button>
+        <Magnetic strength={0.35}>
+          <button onClick={onExploreClick} className="hero-cta-link">
+            <span>Explore Services</span>
+            <ArrowUpRight size={16} />
+          </button>
+        </Magnetic>
       </div>
 
       {/* Scroll hint — bottom centre */}

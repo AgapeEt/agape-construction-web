@@ -49,7 +49,7 @@ export default function Header({ currentTab, setCurrentTab }) {
   const isTransparent = currentTab === 'home' && !scrolled;
 
   return (
-    <header className={`site-header ${isTransparent ? 'header-transparent' : 'header-solid'}`}>
+    <header className={`site-header ${isTransparent ? 'header-transparent' : 'header-solid'} ${scrolled ? 'header-compact' : ''}`}>
       <div className="header-container">
         {/* Logo */}
         <div className="header-logo" onClick={() => handleNavClick('home')}>
