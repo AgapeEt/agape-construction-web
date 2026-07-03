@@ -534,6 +534,19 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  will-change: transform;
+}
+
+/* Ken Burns — the active slide slowly zooms while displayed.
+   Also applied to the outgoing slide so it doesn't snap back mid-fade. */
+.hero-slide--active .hero-bg-img,
+.hero-slide--prev .hero-bg-img {
+  animation: kenBurns 7s linear forwards;
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.09); }
 }
 
 .hero-grad-top {
@@ -2110,6 +2123,22 @@ button {
   color: var(--text-white);
 }
 
+
+/* Masked text reveal — pairs with the Reveal component */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.reveal-inner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-mask.reveal-visible .reveal-inner {
+  transform: translateY(0);
+}
 
 /* Sector Scroll Fade-in Reveal */
 .sector-parallax {

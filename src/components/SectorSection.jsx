@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { CheckCircle2, ArrowRight, Eye, Layers, Layout, Columns, HardHat, Brush, FileCode, Lightbulb, GalleryVertical } from 'lucide-react';
+import Reveal from './Reveal';
 
 // Map icon string name to component — decoupled from index, driven by sector data
 const ICON_MAP = {
@@ -44,7 +45,7 @@ export default function SectorSection({ sector, index, onExplore }) {
           {(index + 1).toString().padStart(2, '0')}
         </div>
         
-        <h2 className="sector-title">{sector.title}</h2>
+        <h2 className="sector-title"><Reveal>{sector.title}</Reveal></h2>
         <p className="sector-desc">{sector.description}</p>
         
         <ul className="sector-bullets">

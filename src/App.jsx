@@ -11,6 +11,9 @@ import { Phone, Mail, MapPin, Shield, Star, Hammer, Users, Calendar, ArrowRight 
 import TiltCard from './components/TiltCard';
 import ProjectsCarousel from './components/ProjectsCarousel';
 import AboutVisual from './components/AboutVisual';
+import Reveal from './components/Reveal';
+import CountUp from './components/CountUp';
+import Lenis from 'lenis';
 
 function App() {
   const [introDone, setIntroDone] = useState(false);
@@ -18,14 +21,41 @@ function App() {
   const [selectedSector, setSelectedSector] = useState(null);
   const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
   const formResetTimer = useRef(null);
+  const lenisRef = useRef(null);
 
   const handleIntroComplete = () => {
     setIntroDone(true);
   };
 
+  // Smooth inertia scrolling (Lenis)
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+
+    const lenis = new Lenis({ duration: 1.15 });
+    lenisRef.current = lenis;
+
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
   // Auto scroll to top on tab changes or sector selection
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { duration: 0.9 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, [currentTab, selectedSector]);
 
   const handleExploreSector = (sector) => {
@@ -82,7 +112,10 @@ function App() {
               <>
                 <Hero onExploreClick={() => {
                   const element = document.getElementById('services-portfolio');
-                  if (element) {
+                  if (!element) return;
+                  if (lenisRef.current) {
+                    lenisRef.current.scrollTo(element, { offset: -60 });
+                  } else {
                     element.scrollIntoView({ behavior: 'smooth' });
                   }
                 }} />
@@ -90,8 +123,8 @@ function App() {
                 {/* Services Portfolio Section */}
                 <section id="services-portfolio" className="services-section band band-dark">
                   <div className="section-header">
-                    <span className="section-tag">AGAPE CORE PORTFOLIO</span>
-                    <h2 className="section-title">High-End Finishing Sectors</h2>
+                    <span className="section-tag"><Reveal>AGAPE CORE PORTFOLIO</Reveal></span>
+                    <h2 className="section-title"><Reveal delay={120}>High-End Finishing Sectors</Reveal></h2>
                   </div>
 
                   <div className="sectors-container">
@@ -114,19 +147,19 @@ function App() {
                 {/* Trust / Stats Row */}
                 <section className="stats-row band band-dark">
                   <div className="stat-card">
-                    <span className="stat-num">120+</span>
+                    <CountUp end={120} suffix="+" />
                     <span className="stat-label">Completions</span>
                   </div>
                   <div className="stat-card">
-                    <span className="stat-num">100%</span>
+                    <CountUp end={100} suffix="%" />
                     <span className="stat-label">Lic. Compliance</span>
                   </div>
                   <div className="stat-card">
-                    <span className="stat-num">12mo</span>
+                    <CountUp end={12} suffix="mo" />
                     <span className="stat-label">Craft Warranty</span>
                   </div>
                   <div className="stat-card">
-                    <span className="stat-num">L5</span>
+                    <CountUp end={5} prefix="L" duration={1000} />
                     <span className="stat-label">Finish Grade</span>
                   </div>
                 </section>
@@ -135,7 +168,7 @@ function App() {
                 <section id="about-us" className="about-teaser-section band band-light">
                   <div className="teaser-grid">
                     <div className="teaser-content-col">
-                      <h2 className="teaser-title">Transforming Structures Into Premium Spaces</h2>
+                      <h2 className="teaser-title"><Reveal>Transforming Structures Into Premium Spaces</Reveal></h2>
                       <p>
                         Agape Construction P.L.C. stands at the intersection of architectural vision and structural finishing. As finishing specialists, we collaborate with builders, designers, and developers to render interiors and facades that meet strict international quality and sustainability benchmarks.
                       </p>
@@ -175,8 +208,8 @@ function App() {
             {currentTab === 'portfolio' && (
               <section className="portfolio-tab-section">
                 <div className="section-header">
-                  <span className="section-tag">AGAPE PORTFOLIO GRID</span>
-                  <h2 className="section-title">Finishing Services Grid</h2>
+                  <span className="section-tag"><Reveal>AGAPE PORTFOLIO GRID</Reveal></span>
+                  <h2 className="section-title"><Reveal delay={120}>Finishing Services Grid</Reveal></h2>
                   <p className="section-subtitle">
                     Select a service node below to dive into specifications, standard execution steps, and material metrics.
                   </p>
@@ -212,8 +245,8 @@ function App() {
             {currentTab === 'about' && (
               <section className="about-tab-section">
                 <div className="about-header-panel">
-                  <span className="section-tag">WHO WE ARE</span>
-                  <h2 className="section-title">Agape Construction P.L.C.</h2>
+                  <span className="section-tag"><Reveal>WHO WE ARE</Reveal></span>
+                  <h2 className="section-title"><Reveal delay={120}>Agape Construction P.L.C.</Reveal></h2>
                   <p className="section-subtitle">
                     Crafting finishing masterworks with structural integrity, premium materials, and elite artisanship.
                   </p>
@@ -277,8 +310,8 @@ function App() {
             {currentTab === 'contact' && (
               <section className="contact-tab-section">
                 <div className="section-header">
-                  <span className="section-tag">GET IN TOUCH</span>
-                  <h2 className="section-title">Contact Our Office</h2>
+                  <span className="section-tag"><Reveal>GET IN TOUCH</Reveal></span>
+                  <h2 className="section-title"><Reveal delay={120}>Contact Our Office</Reveal></h2>
                   <p className="section-subtitle">
                     Request technical consultations, finish samples, or project estimations.
                   </p>
