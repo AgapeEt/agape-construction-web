@@ -14,7 +14,6 @@ import AboutVisual from './components/AboutVisual';
 import Reveal from './components/Reveal';
 import CountUp from './components/CountUp';
 import CustomCursor from './components/CustomCursor';
-import Marquee from './components/Marquee';
 import Magnetic from './components/Magnetic';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -175,9 +174,6 @@ function App() {
                     <span className="stat-label">Finish Grade</span>
                   </div>
                 </section>
-
-                {/* Scrolling services marquee */}
-                <Marquee />
 
                 {/* About Section Teaser */}
                 <section id="about-us" className="about-teaser-section band band-light">

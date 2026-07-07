@@ -7,12 +7,12 @@ import Magnetic from './Magnetic';
 gsap.registerPlugin(ScrollTrigger);
 
 const SLIDES = [
-  { src: '/sectors/Project_01_Exterior_Facades_Cladding/sector-facades.jpg',  label: 'Exterior Facades & Cladding' },
-  { src: '/sectors/Project_02_Drywall_Plastering/sector-drywall.png',          label: 'Drywall & Architectural Plastering' },
-  { src: '/sectors/Project_03_Suspended_Ceilings/sector-ceiling.png',          label: 'Bespoke Suspended Ceilings' },
-  { src: '/sectors/Project_04_Luxury_Flooring_Tiling/sector-flooring.png',     label: 'Luxury Flooring & Tiling' },
-  { src: '/sectors/Project_05_Custom_Joinery_Millwork/sector-joinery.png',     label: 'Custom Joinery & Millwork' },
-  { src: '/sectors/Project_06_Painting_Wallcoverings/sector-painting.png',     label: 'Precision Painting & Wallcoverings' },
+  { src: '/sectors/Project_01_Club_House/clubhouse-cover.jpg',                  label: 'Club House — Ashegoda, Mekele' },
+  { src: '/sectors/Project_02_Drywall_Plastering/sector-drywall.png',           label: 'Drywall & Architectural Plastering' },
+  { src: '/sectors/Project_03_Gift_Real_Estate_Renovation/sector-flooring.png', label: 'Gift Real Estate — Residential Renovation' },
+  { src: '/sectors/Project_06_Etoile_Defense_Project/sector-ceiling.png',       label: 'Etoile — Defense Project' },
+  { src: '/sectors/Project_07_Etoile_Defense_Daycare/sector-painting.png',      label: 'Defense Project — Daycare Facility' },
+  { src: '/sectors/Project_08_Arada_Luxury_Mall/sector-joinery.png',            label: 'Arada Luxury Mall' },
 ];
 
 const INTERVAL = 4500;

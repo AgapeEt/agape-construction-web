@@ -43,7 +43,7 @@ export default function CustomCursor() {
 
     const onOver = (e) => {
       let mode = '';
-      if (e.target.closest('.sector-real-image-container, .project-slide-inner')) {
+      if (e.target.closest('.sector-real-image-container, .gallery-item, .detail-gallery-cell, .detail-hero-media.is-clickable')) {
         mode = 'view';
       } else if (e.target.closest('a, button, [role="button"], .grid-sector-card, input, select, textarea, label')) {
         mode = 'hover';

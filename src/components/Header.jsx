@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { Menu, X, Phone, Sun, Moon } from 'lucide-react';
 import { CONTACT } from '../data/contact';
 
@@ -16,6 +17,9 @@ export default function Header({ currentTab, setCurrentTab }) {
     } else {
       document.documentElement.removeAttribute('data-theme');
     }
+    // Keep mobile browser chrome in step with the page background
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#16171b' : '#f4f5f7');
     try {
       localStorage.setItem('theme', theme);
     } catch {
@@ -30,7 +34,60 @@ export default function Header({ currentTab, setCurrentTab }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  // Applies the theme to the DOM immediately — the useEffect above also
+  // does this, but effects run too late for the view-transition snapshot.
+  const applyThemeNow = (t) => {
+    if (t === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  };
+
+  const toggleTheme = (e) => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Fallback: instant swap where View Transitions aren't supported
+    if (!document.startViewTransition || reduce) {
+      setTheme(next);
+      return;
+    }
+
+    // Circular reveal — the new theme expands from the click point
+    const x = e.clientX;
+    const y = e.clientY;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    document.documentElement.classList.add('theme-switching');
+    const vt = document.startViewTransition(() => {
+      applyThemeNow(next);
+      flushSync(() => setTheme(next));
+    });
+
+    vt.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 650,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    });
+
+    vt.finished.finally(() => {
+      document.documentElement.classList.remove('theme-switching');
+    });
+  };
 
   const navItems = [
     { id: 'home', label: 'Home' },

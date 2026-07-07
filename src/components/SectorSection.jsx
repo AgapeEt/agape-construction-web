@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { CheckCircle2, ArrowRight, Eye, Layers, Layout, Columns, HardHat, Brush, FileCode, Lightbulb, GalleryVertical } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Layers, Layout, Columns, HardHat, Brush, FileCode, Lightbulb, GalleryVertical } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Reveal from './Reveal';
@@ -103,12 +103,6 @@ export default function SectorSection({ sector, index, onExplore }) {
       {/* Image Column — real image if available, styled fallback if not */}
       <div className="sector-image-col">
         <div className="sector-real-image-container" onClick={() => onExplore(sector)}>
-          <svg className="sector-runner-svg" aria-hidden="true">
-            <rect className="sector-runner-rect" x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="8"
-              fill="none" stroke="rgba(255,140,40,1)" strokeWidth="3" strokeLinecap="round"
-              pathLength="1000" strokeDasharray="500 500"
-            />
-          </svg>
           <div className="sector-image-inner">
             {sector.image && !imgError ? (
               <div className="sector-img-parallax" ref={imgWrapRef}>
@@ -131,11 +125,8 @@ export default function SectorSection({ sector, index, onExplore }) {
             <div className="image-bracket-accent top-right-bracket"></div>
             <div className="image-bracket-accent bottom-left-bracket"></div>
 
-            {/* Hover overlay */}
-            <div className="image-hover-overlay">
-              <Eye size={32} className="eye-hover-icon" />
-              <span>View Technical Details</span>
-            </div>
+            {/* Quiet darkening on hover — the cursor badge carries the CTA */}
+            <div className="image-dim-overlay"></div>
           </div>
         </div>
       </div>
