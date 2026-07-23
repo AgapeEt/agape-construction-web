@@ -7,12 +7,12 @@ import Magnetic from './Magnetic';
 gsap.registerPlugin(ScrollTrigger);
 
 const SLIDES = [
-  { src: '/sectors/Project_01_Club_House/clubhouse-cover.jpg',                  label: 'Club House — Ashegoda, Mekele' },
-  { src: '/sectors/Project_02_Drywall_Plastering/sector-drywall.png',           label: 'Drywall & Architectural Plastering' },
-  { src: '/sectors/Project_03_Gift_Real_Estate_Renovation/sector-flooring.png', label: 'Gift Real Estate — Residential Renovation' },
-  { src: '/sectors/Project_06_Etoile_Defense_Project/sector-ceiling.png',       label: 'Etoile — Defense Project' },
-  { src: '/sectors/Project_07_Etoile_Defense_Daycare/sector-painting.png',      label: 'Defense Project — Daycare Facility' },
-  { src: '/sectors/Project_08_Arada_Luxury_Mall/sector-joinery.png',            label: 'Arada Luxury Mall' },
+  { src: '/sectors/Project_01_Club_House/clubhouse-cover.jpg',                   label: 'Club House' },
+  { src: '/sectors/Project_06_Defense_Project/defense-cover.jpg',               label: 'Etoile — Defense Project' },
+  { src: '/sectors/Project_07_Beszawit_Residence_Renovation/beszawit-cover.jpg', label: 'Mrs. Beszawit — Residence Renovation' },
+  { src: '/sectors/Project_04_Ayzon_Boutique_Clinic/ayzon-cover.jpg',           label: 'Ayzon Boutique Clinic' },
+  { src: '/sectors/Project_03_Gift_Real_Estate_Renovation/gift-cover.jpg',      label: 'Gift Real Estate — Residential Renovation' },
+  { src: '/sectors/Project_08_Arada_Luxury_Mall/arada-cover.jpg',               label: 'Arada Luxury Mall' },
 ];
 
 const INTERVAL = 4500;

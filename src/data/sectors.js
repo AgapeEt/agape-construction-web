@@ -1,3 +1,9 @@
+// Helper — builds a gallery path array for a project folder + slug
+const gallery = (folder, slug, count) =>
+  Array.from({ length: count }, (_, i) =>
+    `/sectors/${folder}/${slug}-${String(i + 1).padStart(2, '0')}.jpg`
+  );
+
 export const sectorsData = [
   {
     id: 'club-house',
@@ -16,12 +22,10 @@ export const sectorsData = [
     ],
     specs: {
       'Project Title': 'Club House',
-      'Client': 'Rama Construction — Itaca Textile',
       'Typology': 'Leisure & Recreation',
       'Scope': 'Full Finishing & Stone Cladding',
       'Status': 'Completed',
-      'Year': '2017 – 2018',
-      'Location': 'Ashegoda, Mekele'
+      'Location': 'Ethiopia'
     },
     technicalScope: [
       {
@@ -55,56 +59,58 @@ export const sectorsData = [
     ]
   },
   {
-    id: 'drywall-plastering',
-    image: '/sectors/Project_02_Drywall_Plastering/sector-drywall.png',
-    icon: 'Layers',
-    title: 'Drywall & Architectural Plastering',
-    description: 'We deliver smooth surfaces and durable wall systems. This includes high-grade drywall systems, acoustic partitions, and luxury plaster finishes like Venetian stucco and micro-cement.',
+    id: 'padre-office',
+    image: '/sectors/Project_02_Padre_Office_Renovation/padre-cover.jpg',
+    gallery: gallery('Project_02_Padre_Office_Renovation', 'padre', 8),
+    icon: 'Layout',
+    title: 'Padre Office Renovation',
+    description: 'A crisp commercial office renovation delivering large-format porcelain flooring, smooth painted walls, recessed LED-panel ceilings and frameless glazed partitions. The result is a bright, contemporary workspace finished to a clean corporate standard, with printed glass feature walls carrying the tenant’s branding.',
     highlights: [
-      'Level 5 finish standard (highest industry rating for smooth walls)',
-      'Metal stud partitioning systems with high sound-absorption insulation',
-      'Venetian plaster, micro-cement, and customized textured wall panels',
-      'Moisture-resistant plasterboard installations for wet zones'
+      'Large-format polished porcelain floor tiling',
+      'Smooth skim-plastered walls with premium paint',
+      'Recessed LED-panel suspended ceilings',
+      'Frameless glazed partition walls with printed graphics'
     ],
     specs: {
-      'Surface Smoothness': 'Class A / Level 5',
-      'Sound Isolation': 'Up to 52 dB STC',
-      'Impact Resistance': 'Heavy Duty (ASTM C1629)',
-      'Fire Resistance': 'Up to 2 Hours (UL rated)'
+      'Typology': 'Commercial Office',
+      'Scope': 'Interior Fit-out & Renovation',
+      'Status': 'Completed',
+      'Location': 'Addis Ababa'
     },
     technicalScope: [
       {
-        title: 'Substructure Framing',
-        details: 'Precision installation of heavy-gauge galvanized steel metal tracks and studs, aligned using advanced laser levels to ensure perfectly plumb walls.'
+        title: 'Floor Preparation & Tiling',
+        details: 'Screeding and leveling the slab before laying large-format polished porcelain tiles with minimal grout joints and dark skirting details.'
       },
       {
-        title: 'Insulation & boarding',
-        details: 'Fitting acoustic and thermal mineral wool insulation followed by high-density, impact-resistant, or moisture-resistant gypsum boards.'
+        title: 'Wall & Ceiling Finishing',
+        details: 'Skim plastering to a smooth Level finish, recessed LED-panel ceilings and multi-coat premium paint throughout the workspace.'
       },
       {
-        title: 'Jointing & Skimming',
-        details: 'Multi-stage joint taping, compound application, and full-surface skim coating to achieve an absolute Level 5 finish ready for paint.'
+        title: 'Glazed Partitions',
+        details: 'Installing frameless glazed partition walls with slim aluminium framing and printed branded film to divide meeting and open-plan zones.'
       }
     ],
     metrics: {
-      'Soundproofing': 95,
-      'Durability': 90,
-      'Thermal Resistance': 85,
-      'Precision Finish': 98
+      'Finish Quality': 95,
+      'Surface Flatness': 94,
+      'Lighting Integration': 92,
+      'Handover Condition': 96
     },
     materials: [
-      'High-Density Gypsum Boards (Knauf / Gyproc)',
-      'Galvanized Steel Studs (0.6mm thickness)',
-      'Acoustic Mineral Wool (Rockwool 80kg/m³)',
-      'Premium Italian Venetian Stucco & Micro-cement'
+      'Large-Format Polished Porcelain Tiles',
+      'Recessed LED Panel Light Fittings',
+      'Slim Aluminium & Glass Partitions',
+      'Premium Low-VOC Wall Paints'
     ]
   },
   {
-    id: 'gift-real-estate-renovation',
-    image: '/sectors/Project_03_Gift_Real_Estate_Renovation/sector-flooring.png',
+    id: 'gift-real-estate',
+    image: '/sectors/Project_03_Gift_Real_Estate_Renovation/gift-cover.jpg',
+    gallery: gallery('Project_03_Gift_Real_Estate_Renovation', 'gift', 7),
     icon: 'Columns',
     title: 'Gift Real Estate — Residential Renovation',
-    description: 'A three-year full-scope residential renovation for Gift Real Estate at Ayat Phase 3 — structural works through to premium stone finishes including granite stairs, marble sills, quartz, and terrazzo.',
+    description: 'A three-year full-scope residential renovation for Gift Real Estate at Ayat Phase 3 — structural works through to premium stone finishes including granite stairs, marble sills, quartz, and terrazzo. Agape delivered the complete envelope and interior package to a refined residential standard.',
     highlights: [
       'Formwork, rebar and concrete structural works',
       'HCB walls, plastering, gypsum and paint finishes',
@@ -113,9 +119,11 @@ export const sectorsData = [
     ],
     specs: {
       'Client': 'Gift Real Estate',
-      'Location': 'Ayat Phase 3, Addis Ababa',
+      'Typology': 'Residential',
+      'Scope': 'Structural & Full Finishing',
       'Period': 'Sep 2020 – Jun 2023',
-      'Status': 'Completed'
+      'Status': 'Completed',
+      'Location': 'Ayat Phase 3, Addis Ababa'
     },
     technicalScope: [
       {
@@ -145,72 +153,76 @@ export const sectorsData = [
     ]
   },
   {
-    id: 'nasew-waryt-building',
-    image: null,
+    id: 'ayzon-clinic',
+    image: '/sectors/Project_04_Ayzon_Boutique_Clinic/ayzon-cover.jpg',
+    gallery: gallery('Project_04_Ayzon_Boutique_Clinic', 'ayzon', 10),
     icon: 'Layout',
-    title: 'Nasew Real Estate — Waryt Building (G+14)',
-    description: 'High-rise finishing works on the 14-storey Waryt Building at Lebu Mebrat for Nasew Real Estate — full HCB installation, plastering, chiseling, and gypsum plastering across all floors.',
+    title: 'Ayzon Boutique Clinic',
+    description: 'An interior fit-out for a boutique medical clinic, built around bespoke gypsum ceilings with curved feature bulkheads and concealed cove lighting. Agape delivered the partitioning, ceiling systems, glazing interface and premium wall finishes to create a calm, contemporary clinical environment.',
     highlights: [
-      'HCB block installation across 14 storeys',
-      'Cement plastering to high-rise tolerances',
-      'Chiseling and surface preparation works',
-      'Full gypsum plastering package'
+      'Bespoke gypsum board ceilings with curved feature bulkheads',
+      'Concealed cove and LED lighting details',
+      'Metal-stud partitioning to clinical layouts',
+      'Full-height glazed facade interface and paint finishes'
     ],
     specs: {
-      'Client': 'Nasew Real Estate',
-      'Location': 'Lebu Mebrat, Addis Ababa',
-      'Period': 'Apr 2021 – Jun 2023',
-      'Status': 'Completed'
+      'Typology': 'Healthcare / Clinic',
+      'Scope': 'Interior Fit-out',
+      'Status': 'Under Construction',
+      'Location': 'Addis Ababa'
     },
     technicalScope: [
       {
-        title: 'Block Work',
-        details: 'HCB installation floor by floor across the G+14 tower, coordinated with the structural programme.'
+        title: 'Ceiling Systems',
+        details: 'Framing and boarding suspended gypsum ceilings with curved oval bulkheads and hidden cove channels for indirect lighting.'
       },
       {
-        title: 'Plastering Package',
-        details: 'Cement plastering with chiseling and preparation to keep tolerances consistent at height.'
+        title: 'Partitioning',
+        details: 'Metal-stud partition walls forming consulting rooms and circulation, insulated for acoustic privacy.'
       },
       {
-        title: 'Gypsum Finishing',
-        details: 'Interior gypsum plastering to a paint-ready surface throughout the residential floors.'
+        title: 'Finishing & Glazing Interface',
+        details: 'Skim plastering, paint systems and neat detailing where partitions meet the full-height glazed facade.'
       }
     ],
     metrics: {
+      'Ceiling Detailing': 96,
       'Finish Quality': 93,
-      'Schedule Adherence': 91,
-      'High-Rise Execution': 95,
-      'Client Satisfaction': 94
+      'Lighting Integration': 94,
+      'Layout Precision': 92
     },
     materials: [
-      'Hollow Concrete Blocks (HCB)',
-      'Cement Plaster Systems',
-      'Gypsum Plaster Finishes',
-      'Surface Preparation Tooling'
+      'Gypsum Board & Curved Bulkhead Sections',
+      'Concealed LED Cove Lighting',
+      'Galvanized Steel Stud Framing',
+      'Premium Washable Wall Paints'
     ]
   },
   {
-    id: 'etoile-chaka-project',
-    image: null,
+    id: 'chaka-project',
+    image: '/sectors/Project_05_Chaka_Project/chaka-cover.jpg',
+    gallery: gallery('Project_05_Chaka_Project', 'chaka', 6),
     icon: 'HardHat',
-    title: 'Etoile General Contractor — Chaka Project',
-    description: 'Ongoing works at the Chaka New Palace site in Kotebe for Etoile General Contractor — membrane waterproofing, masonry retaining walls, manhole brick work, and full HCB packages.',
+    title: 'Etoile — Chaka Project',
+    description: 'Works at the Chaka New Palace site in Kotebe for Etoile General Contractor — torch-applied membrane waterproofing, masonry retaining walls, manhole brick work, and full HCB packages with plastering and chiseling across the assigned structures.',
     highlights: [
-      'Membrane waterproofing systems',
+      'Torch-applied membrane waterproofing systems',
       'Retaining wall masonry construction',
       'Manhole brick work and ditch works',
       'HCB installation, plastering and chiseling'
     ],
     specs: {
       'Client': 'Etoile General Contractor',
-      'Location': 'Chaka New Palace, Kotebe',
+      'Typology': 'Civil & Finishing',
+      'Scope': 'Waterproofing, Masonry & Block Work',
       'Period': 'Sep 2022 – Ongoing',
-      'Status': 'Ongoing'
+      'Status': 'Ongoing',
+      'Location': 'Chaka New Palace, Kotebe'
     },
     technicalScope: [
       {
         title: 'Waterproofing',
-        details: 'Membrane waterproofing applied to below-grade and wet-exposure structures across the site.'
+        details: 'Torch-applied bituminous membrane waterproofing to below-grade slabs and wet-exposure structures across the site.'
       },
       {
         title: 'Masonry Structures',
@@ -235,11 +247,12 @@ export const sectorsData = [
     ]
   },
   {
-    id: 'etoile-defense-project',
-    image: '/sectors/Project_06_Etoile_Defense_Project/sector-ceiling.png',
+    id: 'defense-project',
+    image: '/sectors/Project_06_Defense_Project/defense-cover.jpg',
+    gallery: gallery('Project_06_Defense_Project', 'defense', 8),
     icon: 'Layers',
     title: 'Etoile — Defense Project',
-    description: 'Two-year finishing package at the Chaka New Palace site — waterproofing, masonry, and a full interior finishing scope including gypsum plastering, quartz, ceramic, skirting, and terrazzo tile.',
+    description: 'A finishing package at the Chaka New Palace site for Etoile General Contractor — waterproofing, masonry, and a full interior finishing scope including gypsum plastering, quartz, ceramic, skirting, and terrazzo tile, completing landscaped single-storey pavilions beside the main palace grounds.',
     highlights: [
       'Membrane waterproofing and retaining wall masonry',
       'HCB installation, plastering and chiseling',
@@ -248,9 +261,11 @@ export const sectorsData = [
     ],
     specs: {
       'Client': 'Etoile General Contractor',
-      'Location': 'Chaka New Palace, Kotebe',
+      'Typology': 'Institutional Finishing',
+      'Scope': 'Full Finishing Package',
       'Period': 'Jun 2023 – Apr 2025',
-      'Status': 'Completed'
+      'Status': 'Completed',
+      'Location': 'Chaka New Palace, Kotebe'
     },
     technicalScope: [
       {
@@ -280,56 +295,59 @@ export const sectorsData = [
     ]
   },
   {
-    id: 'etoile-defense-daycare',
-    image: '/sectors/Project_07_Etoile_Defense_Daycare/sector-painting.png',
-    icon: 'Brush',
-    title: 'Defense Project — Daycare Facility',
-    description: 'A complete fit-out of the daycare facility at the Chaka New Palace site — electrical works, cementitious waterproofing, ceramic finishes, gypsum plastering, and full decorative paint work.',
+    id: 'beszawit-residence',
+    image: '/sectors/Project_07_Beszawit_Residence_Renovation/beszawit-cover.jpg',
+    gallery: gallery('Project_07_Beszawit_Residence_Renovation', 'beszawit', 5),
+    icon: 'FileCode',
+    title: 'Mrs. Beszawit — Residence Renovation',
+    description: 'A private residence renovation combining natural stone facade cladding with a tiled pitched roof and a generous covered porch. Agape delivered the stonework, roofing, plastering, gypsum ceilings and full interior finishing to transform the villa into a warm, contemporary family home.',
     highlights: [
-      'Electrical installation works',
-      'Cementitious waterproofing in wet areas',
-      'Ceramic tiling throughout',
-      'Gypsum plastering and decorative paint work'
+      'Natural stone facade cladding to all elevations',
+      'Tiled pitched roof works with timber-lined eaves',
+      'Plastering and gypsum board ceilings',
+      'Full interior finishing and paint systems'
     ],
     specs: {
-      'Client': 'Etoile General Contractor',
-      'Location': 'Chaka New Palace, Kotebe',
-      'Period': 'Jun 2023 – Apr 2025',
-      'Status': 'Completed'
+      'Client': 'Mrs. Beszawit',
+      'Typology': 'Private Residence',
+      'Scope': 'Renovation & Finishing',
+      'Status': 'Under Construction',
+      'Location': 'Addis Ababa'
     },
     technicalScope: [
       {
-        title: 'Services Installation',
-        details: 'Electrical works coordinated with the finishing programme for a child-safe facility.'
+        title: 'Facade Stone Cladding',
+        details: 'Coursed natural stone cladding across the villa elevations with dressed corners and reveals around openings.'
       },
       {
-        title: 'Wet Area Protection',
-        details: 'Cementitious waterproofing to sanitary and wet zones before ceramic installation.'
+        title: 'Roofing',
+        details: 'Tiled pitched roof with hip detailing and timber-lined eaves over the entrance porch and living wings.'
       },
       {
-        title: 'Decorative Finishing',
-        details: 'Gypsum plastering and multi-coat paint work to bright, durable, washable finishes.'
+        title: 'Interior Finishing',
+        details: 'Plastering, gypsum ceilings, tiling and paint systems throughout the renovated interior.'
       }
     ],
     metrics: {
+      'Stone Cladding Quality': 95,
       'Finish Quality': 94,
-      'Safety Standards': 97,
-      'Washability & Durability': 93,
-      'Handover Condition': 96
+      'Roofing Execution': 93,
+      'Client Satisfaction': 96
     },
     materials: [
-      'Cementitious Waterproofing Compounds',
-      'Ceramic Wall & Floor Tiles',
-      'Gypsum Plaster Systems',
-      'Washable Low-VOC Paints'
+      'Natural Stone Cladding',
+      'Roof Tiles & Timber Eaves Lining',
+      'Gypsum Board Ceiling Systems',
+      'Premium Interior Paints'
     ]
   },
   {
-    id: 'arada-luxury-mall',
-    image: '/sectors/Project_08_Arada_Luxury_Mall/sector-joinery.png',
+    id: 'arada-mall',
+    image: '/sectors/Project_08_Arada_Luxury_Mall/arada-cover.jpg',
+    gallery: gallery('Project_08_Arada_Luxury_Mall', 'arada', 5),
     icon: 'GalleryVertical',
     title: 'Arada Luxury Mall',
-    description: 'Ongoing luxury retail fit-out beside the Adwa Museum in Piassa — precision screed work to 2mm tolerance, gypsum systems, ceramic tiling, stone masonry, and brick work.',
+    description: 'A large-scale luxury retail development beside the Adwa Museum in Piassa — a multi-level mall crowned by a triangulated space-frame glazed atrium roof. Agape’s package covers precision screed work to 2mm tolerance, gypsum systems, ceramic tiling, stone masonry, and brick work across the retail floors.',
     highlights: [
       'Screed work executed to 2mm precision',
       'HCB installation, plastering and chiseling',
@@ -338,9 +356,11 @@ export const sectorsData = [
     ],
     specs: {
       'Client': 'Arada Luxury Mall',
-      'Location': 'Piassa (next to Adwa Museum)',
+      'Typology': 'Retail / Mixed-Use',
+      'Scope': 'Screed, Masonry & Finishing',
       'Period': 'Mar 2025 – Ongoing',
-      'Status': 'Ongoing'
+      'Status': 'Ongoing',
+      'Location': 'Piassa (next to Adwa Museum)'
     },
     technicalScope: [
       {
@@ -349,11 +369,11 @@ export const sectorsData = [
       },
       {
         title: 'Wall & Ceiling Systems',
-        details: 'HCB block work, gypsum plastering and gypsum board assemblies across retail units.'
+        details: 'HCB block work, gypsum plastering and gypsum board assemblies across retail units and atrium edges.'
       },
       {
         title: 'Feature Masonry',
-        details: 'Stone masonry and brick work feature surfaces with ceramic tiling throughout.'
+        details: 'Stone masonry and brick work feature surfaces with ceramic tiling throughout the concourse.'
       }
     ],
     metrics: {
@@ -370,11 +390,11 @@ export const sectorsData = [
     ]
   },
   {
-    id: 'ged-mixed-use-apartment',
+    id: 'ged-apartment',
     image: null,
     icon: 'FileCode',
     title: 'GED PLC — B+G+10 Mixed-Use Apartment',
-    description: 'Newly commenced finishing package for GED PLC on a basement plus ground plus ten storey mixed-use apartment at Sealitemihiret, Jacrose — HCB installation, plastering and gypsum plastering.',
+    description: 'Newly commenced finishing package for GED PLC on a basement plus ground plus ten storey mixed-use apartment at Sealitemihiret, Jacrose — HCB installation, plastering and gypsum plastering across the residential and commercial floors.',
     highlights: [
       'HCB installation across all storeys',
       'Cement plastering package',
@@ -383,9 +403,11 @@ export const sectorsData = [
     ],
     specs: {
       'Client': 'GED PLC',
-      'Location': 'Sealitemihiret, Jacrose',
+      'Typology': 'Mixed-Use (B+G+10)',
+      'Scope': 'Block Work & Plastering',
       'Period': 'Sep 2025 – Ongoing',
-      'Status': 'Ongoing'
+      'Status': 'Ongoing',
+      'Location': 'Sealitemihiret, Jacrose'
     },
     technicalScope: [
       {
@@ -412,6 +434,101 @@ export const sectorsData = [
       'Cement Plaster Systems',
       'Gypsum Plaster Finishes',
       'Laser-Levelled Setting-Out Tools'
+    ]
+  },
+  {
+    id: 'yanet-dental',
+    image: '/sectors/Project_10_Yanet_Dental_Renovation/yanet-cover.jpg',
+    gallery: gallery('Project_10_Yanet_Dental_Renovation', 'yanet', 2),
+    icon: 'Brush',
+    title: 'Yanet Dental Laboratory — Renovation',
+    description: 'An interior renovation and fit-out for Yanet Dental Laboratory — partitioning, gypsum ceilings, hygienic flooring, paint systems and branded signage installation, creating a clean, well-lit clinical workspace.',
+    highlights: [
+      'Clinical-grade partitioning and layouts',
+      'Gypsum ceilings with recessed lighting',
+      'Hygienic flooring and washable paint',
+      'Branded dimensional signage installation'
+    ],
+    specs: {
+      'Client': 'Yanet Dental Laboratory',
+      'Typology': 'Dental Laboratory',
+      'Scope': 'Interior Renovation & Fit-out',
+      'Status': 'Completed',
+      'Location': 'Addis Ababa'
+    },
+    technicalScope: [
+      {
+        title: 'Partitioning & Layout',
+        details: 'Forming lab and consulting zones with metal-stud partitions to a hygienic clinical layout.'
+      },
+      {
+        title: 'Ceilings & Lighting',
+        details: 'Suspended gypsum ceilings with recessed fittings for bright, shadow-free working light.'
+      },
+      {
+        title: 'Finishes & Signage',
+        details: 'Washable paint systems, hygienic flooring and installation of the dimensional branded signage.'
+      }
+    ],
+    metrics: {
+      'Finish Quality': 94,
+      'Hygiene Standard': 95,
+      'Lighting Quality': 93,
+      'Handover Condition': 96
+    },
+    materials: [
+      'Metal-Stud Partition Systems',
+      'Gypsum Ceiling Boards',
+      'Hygienic Flooring & Washable Paints',
+      'Dimensional Signage Lettering'
+    ]
+  },
+  {
+    id: 'waryt-building',
+    image: '/sectors/Project_11_Waryt_Building/waryt-cover.jpg',
+    gallery: gallery('Project_11_Waryt_Building', 'waryt', 3),
+    icon: 'Layout',
+    title: 'Nasew Real Estate — Waryt Building (G+14)',
+    description: 'High-rise finishing works on the 14-storey Waryt Building at Lebu Mebrat for Nasew Real Estate — full HCB installation, plastering, chiseling, and gypsum plastering across all floors of the reinforced-concrete tower.',
+    highlights: [
+      'HCB block installation across 14 storeys',
+      'Cement plastering to high-rise tolerances',
+      'Chiseling and surface preparation works',
+      'Full gypsum plastering package'
+    ],
+    specs: {
+      'Client': 'Nasew Real Estate',
+      'Typology': 'High-Rise Residential (G+14)',
+      'Scope': 'Block Work & Plastering',
+      'Period': 'Apr 2021 – Jun 2023',
+      'Status': 'Completed',
+      'Location': 'Lebu Mebrat, Addis Ababa'
+    },
+    technicalScope: [
+      {
+        title: 'Block Work',
+        details: 'HCB installation floor by floor across the G+14 tower, coordinated with the structural programme.'
+      },
+      {
+        title: 'Plastering Package',
+        details: 'Cement plastering with chiseling and preparation to keep tolerances consistent at height.'
+      },
+      {
+        title: 'Gypsum Finishing',
+        details: 'Interior gypsum plastering to a paint-ready surface throughout the residential floors.'
+      }
+    ],
+    metrics: {
+      'Finish Quality': 93,
+      'Schedule Adherence': 91,
+      'High-Rise Execution': 95,
+      'Client Satisfaction': 94
+    },
+    materials: [
+      'Hollow Concrete Blocks (HCB)',
+      'Cement Plaster Systems',
+      'Gypsum Plaster Finishes',
+      'Surface Preparation Tooling'
     ]
   }
 ];
