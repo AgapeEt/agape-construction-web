@@ -13,7 +13,9 @@
   --border-color: #d9dce2;   /* light grey borders */
   --gold-glow: rgba(var(--primary-rgb), 0.18);
   --band-light-bg: #eef0f4;  /* offwhite section band */
-  --band-dark-bg: #1c1d21;   /* charcoal section band */
+  --band-dark-bg: #e4e7ec;   /* contrast band — deeper offwhite in bright mode */
+  --footer-bg: #e9ecf1;      /* footer surface */
+  --footer-border: #d9dce2;
   --hero-sky: linear-gradient(165deg, #ffffff 0%, #eef0f3 45%, #e6e9ee 100%);
   --emblem-brightness: 0.5;
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -36,6 +38,8 @@
   --gold-glow: rgba(var(--primary-rgb), 0.18);
   --band-light-bg: #1e2026;  /* lighter dark stripe */
   --band-dark-bg: #121317;   /* deeper dark stripe */
+  --footer-bg: #17181c;
+  --footer-border: #3a3c43;
   --hero-sky: linear-gradient(165deg, #1b1d22 0%, #16171b 50%, #101116 100%);
   --emblem-brightness: 1.6;
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
@@ -2098,16 +2102,15 @@ button {
 
 /* Site Footer — charcoal band to complete the alternation */
 .site-footer {
-  --primary: #cdd2db;
-  --primary-hover: #e6e9ee;
-  --primary-rgb: 205, 210, 219;
-  --bg-card: #26282d;
-  --text-white: #f4f5f7;
-  --text-muted: #b4b9c3;
-  --border-color: #3a3c43;
-  background-color: #17181c;
-  border-top: 1px solid #3a3c43;
+  background-color: var(--footer-bg);
+  border-top: 1px solid var(--footer-border);
+  color: var(--text-white);
   padding: 80px 24px 30px;
+}
+
+[data-theme="dark"] .site-footer {
+  --bg-card: #26282d;
+  --border-color: #3a3c43;
 }
 
 .footer-top {
@@ -2352,20 +2355,20 @@ button {
   background-color: var(--band-dark-bg);
 }
 
-/* Dark band — invert the palette via scoped custom properties */
+/* Contrast band — a tonal step away from the surrounding page rather
+   than a fixed charcoal, so it follows the active theme: dark text on a
+   deeper offwhite in bright mode, and a deeper dark in dark mode. */
 .band-dark {
-  --primary: #cdd2db;
-  --primary-hover: #e6e9ee;
-  --primary-rgb: 205, 210, 219;
-  --bg-dark: #1c1d21;
+  color: var(--text-white);
+}
+
+/* In dark mode the band lifts its surfaces slightly off the page so the
+   alternating rhythm stays readable. */
+[data-theme="dark"] .band-dark {
   --bg-card: #26282d;
   --bg-card-hover: #2f3137;
-  --text-white: #f4f5f7;
-  --text-muted: #b4b9c3;
   --border-color: #3a3c43;
-  --gold-glow: rgba(205, 210, 219, 0.18);
   --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
-  color: var(--text-white);
 }
 
 
