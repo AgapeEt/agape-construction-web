@@ -7,7 +7,15 @@ import SectorDetail from './components/SectorDetail';
 import Footer from './components/Footer';
 import { sectorsData } from './data/sectors';
 import { CONTACT } from './data/contact';
-import { Phone, Mail, MapPin, Shield, Star, Hammer, Users, Calendar, ArrowRight } from 'lucide-react';
+import {
+  VISION,
+  MISSION,
+  CORE_VALUES,
+  CAPABILITIES,
+  QUALITY_POLICY,
+  QUALITY_OBJECTIVES,
+} from './data/company';
+import { Phone, Mail, MapPin, Shield, Star, Hammer, Users, Check, ArrowRight } from 'lucide-react';
 import TiltCard from './components/TiltCard';
 import ProjectsCarousel from './components/ProjectsCarousel';
 import AboutVisual from './components/AboutVisual';
@@ -267,52 +275,78 @@ function App() {
 
                 <div className="about-details-container">
                   <div className="about-card-left">
-                    <h3>Our Vision & Commitment</h3>
-                    <p>
-                      At Agape Construction P.L.C., we believe that the soul of a building is reflected in its finishes. Our team brings dedicated attention to detail, precision engineering tolerances, and a deep understanding of premium materials to every site.
-                    </p>
-                    <p>
-                      From commercial high-rises to luxury residential villas, we specialize in high-end ceiling grids, Venetian wall plaster, marble floor tiling, custom joinery fixtures, and energy-efficient building facades.
-                    </p>
-                    
-                    <div className="team-badges">
-                      <div className="team-badge-item">
-                        <Users size={24} className="gold-text" />
-                        <h4>Master Artisans</h4>
-                        <p>Fully certified painters, plasterers, and carpenters with 10+ years of onsite experience.</p>
-                      </div>
-                      <div className="team-badge-item">
-                        <Star size={24} className="gold-text" />
-                        <h4>Premium Supplies</h4>
-                        <p>Partnerships with global material manufacturers like Knauf, Mapei, and Armstrong.</p>
-                      </div>
+                    <h3>Vision</h3>
+                    <p>{VISION}</p>
+
+                    <div className="mission-block">
+                      <h4 className="about-sub-heading">Mission</h4>
+                      <ul className="mission-list">
+                        {MISSION.map((line) => (
+                          <li key={line}>
+                            <Check size={16} className="gold-text" aria-hidden="true" />
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
 
                   <div className="about-card-right">
-                    <h3>Our Core Standards</h3>
+                    <h3>Core Values</h3>
                     <ul className="standards-list">
-                      <li>
-                        <div className="std-num">01</div>
-                        <div>
-                          <h4>Level 5 Finish Level</h4>
-                          <p>We sand, coat, and prime drywall to absolute flatness, ensuring zero shadows under side-lighting.</p>
-                        </div>
-                      </li>
-                      <li>
-                        <div className="std-num">02</div>
-                        <div>
-                          <h4>Acoustic Decibel Isolation</h4>
-                          <p>All wall partitioning and ceiling drops are built with high NRC acoustic insulation parameters.</p>
-                        </div>
-                      </li>
-                      <li>
-                        <div className="std-num">03</div>
-                        <div>
-                          <h4>Safety & Code Alignment</h4>
-                          <p>Strict structural suspension anchors, class-A fire protection drywall, and eco-friendly low-VOC materials.</p>
-                        </div>
-                      </li>
+                      {CORE_VALUES.map((value, i) => (
+                        <li key={value.name}>
+                          <div className="std-num">{String(i + 1).padStart(2, '0')}</div>
+                          <div>
+                            <h4>{value.name}</h4>
+                            <p>{value.detail}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="capabilities-panel">
+                  <h3>Core Capabilities</h3>
+                  <p className="capabilities-intro">
+                    Building construction and specialist finishing services across commercial,
+                    institutional, healthcare, residential and leisure sectors.
+                  </p>
+                  <div className="capabilities-grid">
+                    {CAPABILITIES.map((column) => (
+                      <div key={column.group} className="capability-column">
+                        <h4>{column.group}</h4>
+                        <ul>
+                          {column.items.map((item) => (
+                            <li key={item}>
+                              <Check size={16} className="gold-text" aria-hidden="true" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="quality-grid">
+                  <div className="quality-card">
+                    <Shield size={24} className="gold-text" aria-hidden="true" />
+                    <h3>Quality Policy</h3>
+                    <ul>
+                      {QUALITY_POLICY.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="quality-card">
+                    <Star size={24} className="gold-text" aria-hidden="true" />
+                    <h3>Quality Objectives</h3>
+                    <ul>
+                      {QUALITY_OBJECTIVES.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
                     </ul>
                   </div>
                 </div>

@@ -1417,6 +1417,137 @@ button {
   margin-bottom: 0;
 }
 
+/* ── About: mission, capabilities and quality blocks ── */
+
+.about-sub-heading {
+  font-size: 20px;
+  color: var(--text-white);
+  margin-bottom: 16px;
+}
+
+.mission-block {
+  margin-top: 32px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 24px;
+}
+
+/* Shared bullet treatment for the mission and capability lists */
+.mission-list,
+.capability-column ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mission-list li,
+.capability-column li {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.mission-list svg,
+.capability-column svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.capabilities-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 40px;
+  margin-top: 48px;
+}
+
+.capabilities-panel h3 {
+  font-size: 26px;
+  color: var(--text-white);
+  margin-bottom: 12px;
+}
+
+.capabilities-intro {
+  font-size: 17px;
+  margin-bottom: 32px;
+  max-width: 70ch;
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 32px;
+}
+
+.capability-column h4 {
+  font-size: 19px;
+  color: var(--text-white);
+  margin-bottom: 20px;
+}
+
+.quality-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.quality-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 40px;
+}
+
+.quality-card h3 {
+  font-size: 24px;
+  color: var(--text-white);
+  margin: 16px 0 20px;
+}
+
+.quality-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Numeral-free marker keeps these reading as policy statements, not steps */
+.quality-card li {
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: 18px;
+  position: relative;
+}
+
+.quality-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .capabilities-grid,
+  .quality-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .capabilities-panel,
+  .quality-card {
+    padding: 28px;
+  }
+}
+
 /* Contact Tab Section */
 .contact-tab-section {
   max-width: 1200px;
