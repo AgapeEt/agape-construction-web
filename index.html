@@ -19,7 +19,7 @@
       // (persisted in localStorage) switches to bright mode.
       (function () {
         try {
-          var t = localStorage.getItem('theme') || 'dark';
+          var t = localStorage.getItem('agape-theme') || 'dark';
           if (t === 'dark') {
             document.documentElement.setAttribute('data-theme', 'dark');
             var m = document.querySelector('meta[name="theme-color"]');

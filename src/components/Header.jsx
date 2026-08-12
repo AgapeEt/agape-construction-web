@@ -3,6 +3,11 @@ import { flushSync } from 'react-dom';
 import { Menu, X, Phone, Sun, Moon } from 'lucide-react';
 import { CONTACT } from '../data/contact';
 
+// Bumped from the old 'theme' key: that one was written on every mount, so
+// visitors who never touched the toggle had a colour silently stored and
+// would keep overriding the dark default. Only an explicit toggle writes this.
+const THEME_KEY = 'agape-theme';
+
 export default function Header({ currentTab, setCurrentTab }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -22,11 +27,6 @@ export default function Header({ currentTab, setCurrentTab }) {
     // Keep mobile browser chrome in step with the page background
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#16171b' : '#f4f5f7');
-    try {
-      localStorage.setItem('theme', theme);
-    } catch {
-      /* storage unavailable — non-fatal */
-    }
   }, [theme]);
 
   useEffect(() => {
@@ -49,6 +49,14 @@ export default function Header({ currentTab, setCurrentTab }) {
   const toggleTheme = (e) => {
     const next = theme === 'dark' ? 'light' : 'dark';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Persist here rather than in the effect above, so the stored value only
+    // ever reflects a deliberate choice.
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* storage unavailable — non-fatal */
+    }
 
     // Fallback: instant swap where View Transitions aren't supported
     if (!document.startViewTransition || reduce) {
