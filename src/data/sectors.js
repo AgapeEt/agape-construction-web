@@ -60,7 +60,7 @@ export const sectorsData = [
   },
   {
     id: 'padre-office',
-    image: '/sectors/Project_02_Padre_Office_Renovation/padre-cover.jpg',
+    image: '/sectors/Project_02_Padre_Office_Renovation/padre-04.jpg',
     gallery: gallery('Project_02_Padre_Office_Renovation', 'padre', 8),
     icon: 'Layout',
     title: 'Padre Office Renovation',
@@ -106,7 +106,7 @@ export const sectorsData = [
   },
   {
     id: 'gift-real-estate',
-    image: '/sectors/Project_03_Gift_Real_Estate_Renovation/gift-cover.jpg',
+    image: '/sectors/Project_03_Gift_Real_Estate_Renovation/gift-05.jpg',
     gallery: gallery('Project_03_Gift_Real_Estate_Renovation', 'gift', 7),
     icon: 'Columns',
     title: 'Gift Real Estate — Residential Renovation',
@@ -248,7 +248,7 @@ export const sectorsData = [
   },
   {
     id: 'defense-project',
-    image: '/sectors/Project_06_Defense_Project/defense-cover.jpg',
+    image: '/sectors/Project_06_Defense_Project/defense-05.jpg',
     gallery: gallery('Project_06_Defense_Project', 'defense', 8),
     icon: 'Layers',
     title: 'Etoile — Defense Project',
@@ -296,7 +296,7 @@ export const sectorsData = [
   },
   {
     id: 'beszawit-residence',
-    image: '/sectors/Project_07_Beszawit_Residence_Renovation/beszawit-cover.jpg',
+    image: '/sectors/Project_07_Beszawit_Residence_Renovation/beszawit-04.jpg',
     gallery: gallery('Project_07_Beszawit_Residence_Renovation', 'beszawit', 5),
     icon: 'FileCode',
     title: 'Mrs. Beszawit — Residence Renovation',
@@ -438,7 +438,7 @@ export const sectorsData = [
   },
   {
     id: 'yanet-dental',
-    image: '/sectors/Project_10_Yanet_Dental_Renovation/yanet-cover.jpg',
+    image: '/sectors/Project_10_Yanet_Dental_Renovation/yanet-01.jpg',
     gallery: gallery('Project_10_Yanet_Dental_Renovation', 'yanet', 2),
     icon: 'Brush',
     title: 'Yanet Dental Laboratory — Renovation',

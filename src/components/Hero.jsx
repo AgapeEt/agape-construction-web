@@ -8,10 +8,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SLIDES = [
   { src: '/sectors/Project_01_Club_House/clubhouse-cover.jpg',                   label: 'Club House' },
-  { src: '/sectors/Project_06_Defense_Project/defense-cover.jpg',               label: 'Etoile — Defense Project' },
-  { src: '/sectors/Project_07_Beszawit_Residence_Renovation/beszawit-cover.jpg', label: 'Mrs. Beszawit — Residence Renovation' },
+  { src: '/sectors/Project_06_Defense_Project/defense-05.jpg',               label: 'Etoile — Defense Project' },
+  { src: '/sectors/Project_07_Beszawit_Residence_Renovation/beszawit-04.jpg', label: 'Mrs. Beszawit — Residence Renovation' },
   { src: '/sectors/Project_04_Ayzon_Boutique_Clinic/ayzon-cover.jpg',           label: 'Ayzon Boutique Clinic' },
-  { src: '/sectors/Project_03_Gift_Real_Estate_Renovation/gift-cover.jpg',      label: 'Gift Real Estate — Residential Renovation' },
+  { src: '/sectors/Project_03_Gift_Real_Estate_Renovation/gift-05.jpg',      label: 'Gift Real Estate — Residential Renovation' },
   { src: '/sectors/Project_08_Arada_Luxury_Mall/arada-cover.jpg',               label: 'Arada Luxury Mall' },
 ];
 

@@ -396,7 +396,7 @@ function App() {
                     <div className="license-info-card">
                       <Hammer size={24} className="gold-text" />
                       <h4>Official Licensing</h4>
-                      <p>Licensed Building Finishes & Finishing Construction Contractor. Registration No. Construction-PLC-0982-12.</p>
+                      <p>Licensed Building Finishes & Finishing Construction Contractor.</p>
                     </div>
                   </div>
 
