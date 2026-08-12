@@ -11,16 +11,17 @@ const THEME_KEY = 'agape-theme';
 export default function Header({ currentTab, setCurrentTab }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  // Initialise from the attribute the inline index.html script already set.
-  // Absent the attribute the page is in bright mode, which only happens when
-  // the visitor has explicitly chosen it — dark is the default.
+  // Dark is the CSS default (see :root in index.css) and needs no attribute
+  // at all — only bright mode is opt-in, marked by data-theme="light". This
+  // means the page is guaranteed dark unless a script explicitly, successfully
+  // requests light; there is no failure mode that leaves it accidentally light.
   const [theme, setTheme] = useState(
-    () => document.documentElement.getAttribute('data-theme') || 'light'
+    () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark')
   );
 
   useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
     } else {
       document.documentElement.removeAttribute('data-theme');
     }
@@ -39,8 +40,8 @@ export default function Header({ currentTab, setCurrentTab }) {
   // Applies the theme to the DOM immediately — the useEffect above also
   // does this, but effects run too late for the view-transition snapshot.
   const applyThemeNow = (t) => {
-    if (t === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
+    if (t === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
     } else {
       document.documentElement.removeAttribute('data-theme');
     }

@@ -1,30 +1,9 @@
 
 :root {
-  /* Bright mode (default) — Grey / White theme, slate accent on light surfaces */
-  color-scheme: light;
-  --primary: #3f4651;
-  --primary-hover: #2b313b;
-  --primary-rgb: 63, 70, 81;
-  --bg-dark: #f4f5f7;        /* page background (light) + primary-button text */
-  --bg-card: #ffffff;        /* card surfaces */
-  --bg-card-hover: #eef0f3;
-  --text-white: #1b1d21;     /* primary text (now dark) */
-  --text-muted: #5f6573;     /* muted grey text */
-  --border-color: #d9dce2;   /* light grey borders */
-  --gold-glow: rgba(var(--primary-rgb), 0.18);
-  --band-light-bg: #eef0f4;  /* offwhite section band */
-  --band-dark-bg: #e4e7ec;   /* contrast band — deeper offwhite in bright mode */
-  --footer-bg: #e9ecf1;      /* footer surface */
-  --footer-border: #d9dce2;
-  --hero-sky: linear-gradient(165deg, #ffffff 0%, #eef0f3 45%, #e6e9ee 100%);
-  --emblem-brightness: 0.5;
-  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow: 0 10px 30px -10px rgba(20, 22, 28, 0.18);
-}
-
-/* Dark mode — flips the whole palette + band/hero tones */
-[data-theme="dark"] {
+  /* Dark mode is the unconditional default — these values apply with no
+     attribute needed, so the page can never render light-by-accident from
+     a script that fails to run, runs late, or gets its attribute stomped
+     by a hosting frame. Bright mode below is the opt-in exception. */
   color-scheme: dark;
   --primary: #cdd2db;
   --primary-hover: #e6e9ee;
@@ -42,7 +21,31 @@
   --footer-border: #3a3c43;
   --hero-sky: linear-gradient(165deg, #1b1d22 0%, #16171b 50%, #101116 100%);
   --emblem-brightness: 1.6;
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Bright mode — opt-in only, via the header toggle */
+[data-theme="light"] {
+  color-scheme: light;
+  --primary: #3f4651;
+  --primary-hover: #2b313b;
+  --primary-rgb: 63, 70, 81;
+  --bg-dark: #f4f5f7;        /* page background (light) + primary-button text */
+  --bg-card: #ffffff;        /* card surfaces */
+  --bg-card-hover: #eef0f3;
+  --text-white: #1b1d21;     /* primary text (now dark) */
+  --text-muted: #5f6573;     /* muted grey text */
+  --border-color: #d9dce2;   /* light grey borders */
+  --gold-glow: rgba(var(--primary-rgb), 0.18);
+  --band-light-bg: #eef0f4;  /* offwhite section band */
+  --band-dark-bg: #e4e7ec;   /* contrast band — deeper offwhite in bright mode */
+  --footer-bg: #e9ecf1;      /* footer surface */
+  --footer-border: #d9dce2;
+  --hero-sky: linear-gradient(165deg, #ffffff 0%, #eef0f3 45%, #e6e9ee 100%);
+  --emblem-brightness: 0.5;
+  --shadow: 0 10px 30px -10px rgba(20, 22, 28, 0.18);
 }
 
 /* Smooth the swap between modes */
@@ -2108,7 +2111,7 @@ button {
   padding: 80px 24px 30px;
 }
 
-[data-theme="dark"] .site-footer {
+:root:not([data-theme="light"]) .site-footer {
   --bg-card: #26282d;
   --border-color: #3a3c43;
 }
@@ -2362,9 +2365,11 @@ button {
   color: var(--text-white);
 }
 
-/* In dark mode the band lifts its surfaces slightly off the page so the
-   alternating rhythm stays readable. */
-[data-theme="dark"] .band-dark {
+/* In dark mode (the default) the band lifts its surfaces slightly off the
+   page so the alternating rhythm stays readable. Gated on "not explicitly
+   light" rather than a "dark" attribute, since dark has no attribute of
+   its own — it's what happens when nothing overrides the :root default. */
+:root:not([data-theme="light"]) .band-dark {
   --bg-card: #26282d;
   --bg-card-hover: #2f3137;
   --border-color: #3a3c43;
