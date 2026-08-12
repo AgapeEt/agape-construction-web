@@ -85,6 +85,12 @@ html {
 
 body {
   overflow-x: hidden;
+  /* Paint the page ground on <body> as well as <html>. A transparent body
+     lets whatever is behind it show through — an embedding frame paints its
+     own background there and it covers the html paint entirely, which reads
+     as the site "still being white" no matter what the palette says. */
+  background-color: var(--bg-dark);
+  color: var(--text-white);
 }
 
 #root {
