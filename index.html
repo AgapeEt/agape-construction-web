@@ -7,18 +7,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f5f7" />
+    <meta name="theme-color" content="#16171b" />
     <title>Agape Construction P.L.C. | Premium Building Finishing Contractor</title>
     <meta name="description" content="Agape Construction P.L.C. is a licensed Class-A building finishing contractor based in Addis Ababa. Specialists in drywall, suspended ceilings, luxury tiling, custom joinery, painting, facades, glazing, and architectural lighting." />
     <meta property="og:title" content="Agape Construction P.L.C. | Premium Building Finishing" />
     <meta property="og:description" content="Transforming structures into premium spaces. High-end finishing contractor with Level 5 quality standards and 12-month craft warranty." />
     <meta property="og:type" content="website" />
     <script>
-      // Apply saved/system theme before paint to avoid a flash of the wrong mode.
+      // Apply the saved theme before paint to avoid a flash of the wrong mode.
+      // Dark is the site default — only an explicit choice from the toggle
+      // (persisted in localStorage) switches to bright mode.
       (function () {
         try {
-          var t = localStorage.getItem('theme');
-          if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var t = localStorage.getItem('theme') || 'dark';
           if (t === 'dark') {
             document.documentElement.setAttribute('data-theme', 'dark');
             var m = document.querySelector('meta[name="theme-color"]');

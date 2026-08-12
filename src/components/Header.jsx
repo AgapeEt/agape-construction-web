@@ -7,6 +7,8 @@ export default function Header({ currentTab, setCurrentTab }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // Initialise from the attribute the inline index.html script already set.
+  // Absent the attribute the page is in bright mode, which only happens when
+  // the visitor has explicitly chosen it — dark is the default.
   const [theme, setTheme] = useState(
     () => document.documentElement.getAttribute('data-theme') || 'light'
   );
