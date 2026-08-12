@@ -423,16 +423,19 @@ function App() {
                         <input type="tel" id="phone" name="phone" placeholder="+251 ..." />
                       </div>
                       <div className="form-group">
-                        <label htmlFor="service">Requested Finishing Service</label>
-                        <select id="service" name="service">
-                          <option>Drywall & Plastering</option>
-                          <option>Bespoke Suspended Ceilings</option>
-                          <option>Luxury Flooring & Tiling</option>
-                          <option>Custom Joinery & Millwork</option>
-                          <option>Precision Painting & Wallcoverings</option>
-                          <option>Exterior Facades & Cladding</option>
-                          <option>Architectural Glazing & Partitions</option>
-                          <option>Architectural Lighting Channels</option>
+                        <label htmlFor="service">Requested Service</label>
+                        {/* Options come from the profile's capability list so the
+                            form can only offer work the company actually states. */}
+                        <select id="service" name="service" defaultValue="" required>
+                          <option value="" disabled>Select a service…</option>
+                          {CAPABILITIES.map((column) => (
+                            <optgroup key={column.group} label={column.group}>
+                              {column.items.map((item) => (
+                                <option key={item} value={item}>{item}</option>
+                              ))}
+                            </optgroup>
+                          ))}
+                          <option value="Other / General enquiry">Other / General enquiry</option>
                         </select>
                       </div>
                       <div className="form-group">
