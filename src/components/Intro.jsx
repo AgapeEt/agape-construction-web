@@ -1,42 +1,52 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
+// About 2.5 seconds, and skippable by button, click or Escape.
 export default function Intro({ onComplete }) {
   const rootRef = useRef(null);
+  const skipRef = useRef(null);
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline();
+    let leaving = false;
+    let timeline;
+    const leave = () => {
+      if (leaving) return;
+      leaving = true;
+      timeline?.pause();
+      gsap.to(rootRef.current, {
+        yPercent: -100,
+        duration: 0.6,
+        ease: 'power3.inOut',
+        onComplete,
+      });
+    };
 
-      tl
+    const ctx = gsap.context(() => {
+      timeline = gsap.timeline({ onComplete: leave })
         /* ── Phase 1: Logo centred ── */
-        .from('.intro-logo-wrap', { opacity: 0, scale: 0.85, duration: 1, ease: 'power3.out' })
-        .to({}, { duration: 0.8 })
-        .to('.intro-logo-wrap', { opacity: 0, scale: 1.05, duration: 0.6, ease: 'power2.in' })
+        .from('.intro-logo-wrap', { opacity: 0, scale: 0.9, duration: 0.45, ease: 'power3.out' })
+        .to('.intro-logo-wrap', { opacity: 0, scale: 1.05, duration: 0.25, ease: 'power2.in' }, '+=0.3')
 
         /* ── Phase 2: Words scatter in ── */
-        .from('.intro-w1', { opacity: 0, y: 50, duration: 0.7, ease: 'power3.out' }, '+=0.1')
-        .from('.intro-w2', { opacity: 0, y: 50, duration: 0.7, ease: 'power3.out' }, '-=0.35')
-        .from('.intro-w3', { opacity: 0, y: 50, duration: 0.7, ease: 'power3.out' }, '-=0.35')
-        .to({}, { duration: 0.5 })
-
-        .to({}, { duration: 0.6 })
-
-        /* ── Phase 3: Panel slides up → site revealed ── */
-        .to(rootRef.current, {
-          yPercent: -100,
-          duration: 1,
-          ease: 'power3.inOut',
-          onComplete: () => {
-            document.body.style.overflow = '';
-            onComplete();
-          },
-        });
+        .from('.intro-word', { opacity: 0, y: 50, duration: 0.4, stagger: 0.12, ease: 'power3.out' })
+        .to({}, { duration: 0.25 });
     }, rootRef);
 
-    return () => { ctx.revert(); document.body.style.overflow = ''; };
+    const root = rootRef.current;
+    const onKey = (e) => { if (e.key === 'Escape') leave(); };
+    root.addEventListener('click', leave);
+    window.addEventListener('keydown', onKey);
+    skipRef.current?.focus({ preventScroll: true });
+
+    return () => {
+      root.removeEventListener('click', leave);
+      window.removeEventListener('keydown', onKey);
+      gsap.killTweensOf(root);
+      ctx.revert();
+      document.body.style.overflow = '';
+    };
   }, [onComplete]);
 
   return (
@@ -54,7 +64,7 @@ export default function Intro({ onComplete }) {
         <span className="intro-word intro-w3">Excel.</span>
       </div>
 
-
+      <button type="button" className="intro-skip" ref={skipRef}>Skip</button>
     </div>
   );
 }

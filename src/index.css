@@ -525,6 +525,22 @@ button {
 .intro-w3 { left: 56vw; top: 46vh; }
 .intro-orange { color: rgba(255,120,30,1); }
 
+.intro-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.intro-skip:hover { background: rgba(255, 255, 255, 0.12); }
+
 /* Phase 3 — gathered top-left */
 .intro-gathered {
   position: absolute;
@@ -1233,6 +1249,11 @@ button {
   position: relative;
   cursor: pointer;
   transition: var(--transition);
+}
+
+.grid-sector-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
 }
 
 .grid-sector-card:hover {

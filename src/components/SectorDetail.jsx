@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo, useCallback } from 'react';
 import { ArrowLeft, Check, HardHat, Mail, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CONTACT } from '../data/contact';
+import { photo } from '../data/photos';
 
 // Brand icons — this lucide-react version ships no brand glyphs
 const FacebookIcon = (props) => (
@@ -107,7 +108,7 @@ export default function SectorDetail({ sector, onBack }) {
       <div className="back-bar">
         <button onClick={onBack} className="btn-back">
           <ArrowLeft size={16} />
-          <span>Back to Main Portfolio</span>
+          <span>Back to Portfolio</span>
         </button>
         <span className="current-location">Portfolio / {sector.title}</span>
       </div>
@@ -123,7 +124,7 @@ export default function SectorDetail({ sector, onBack }) {
             >
               {hasCover ? (
                 <img
-                  src={sector.image}
+                  {...photo(sector.image, '(max-width: 1024px) 100vw, 65vw')}
                   alt={`${sector.title} project`}
                   className="detail-real-image"
                 />
@@ -155,7 +156,7 @@ export default function SectorDetail({ sector, onBack }) {
                       onClick={() => setLightboxIdx(idx + (hasCover ? 1 : 0))}
                     >
                       <img
-                        src={src}
+                        {...photo(src, '(max-width: 768px) 50vw, 25vw')}
                         alt={`${sector.title} — site photo ${idx + 1}`}
                         loading="lazy"
                         className="detail-gallery-img"
@@ -198,7 +199,7 @@ export default function SectorDetail({ sector, onBack }) {
             <h3>Technical Scope &amp; Execution</h3>
             <p className="scope-intro-text">
               We approach every finishing project with precise architectural coordination.
-              Below is the comprehensive scope of workmanship we deliver under this service tier:
+              Below is the scope of workmanship on this project:
             </p>
             
             <div className="scope-list">

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Intro from './components/Intro';
@@ -7,6 +7,7 @@ import SectorDetail from './components/SectorDetail';
 import Footer from './components/Footer';
 import { sectorsData } from './data/sectors';
 import { CONTACT } from './data/contact';
+import { useRoute, goToTab, goToProject, projectHref } from './useRoute';
 import {
   VISION,
   MISSION,
@@ -29,17 +30,35 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const INTRO_KEY = 'agape-intro-seen';
+
+// Once per visit, and only on the home page — someone opening a link to a
+// particular project should land straight on it.
+const shouldSkipIntro = (tab) => {
+  if (tab !== 'home') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+  try {
+    return sessionStorage.getItem(INTRO_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
 function App() {
-  const [introDone, setIntroDone] = useState(false);
-  const [currentTab, setCurrentTab] = useState('home');
-  const [selectedSector, setSelectedSector] = useState(null);
+  const { tab: currentTab, sector: selectedSector } = useRoute();
+  const [introDone, setIntroDone] = useState(() => shouldSkipIntro(currentTab));
   const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
   const formResetTimer = useRef(null);
   const lenisRef = useRef(null);
 
-  const handleIntroComplete = () => {
+  const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
-  };
+    try {
+      sessionStorage.setItem(INTRO_KEY, '1');
+    } catch {
+      /* storage unavailable — non-fatal */
+    }
+  }, []);
 
   // Smooth inertia scrolling (Lenis)
   useEffect(() => {
@@ -75,13 +94,14 @@ function App() {
     }
   }, [currentTab, selectedSector]);
 
-  const handleExploreSector = (sector) => {
-    setSelectedSector(sector);
-  };
-
-  const handleBackToMain = () => {
-    setSelectedSector(null);
-  };
+  // Name the browser tab / history entry after the page being shown
+  useEffect(() => {
+    const page = selectedSector?.title
+      || { portfolio: 'Projects', about: 'About Us', contact: 'Contact' }[currentTab];
+    document.title = page
+      ? `${page} | Agape Construction P.L.C.`
+      : 'Agape Construction P.L.C. | Premium Building Finishing Contractor';
+  }, [currentTab, selectedSector]);
 
   const handleContactSubmit = async (e) => {
     e.preventDefault();
@@ -118,12 +138,12 @@ function App() {
       {!introDone && <Intro onComplete={handleIntroComplete} />}
       <CustomCursor />
       <div className="grain-overlay" aria-hidden="true"></div>
-      <Header currentTab={currentTab} setCurrentTab={(tab) => { setCurrentTab(tab); setSelectedSector(null); }} />
+      <Header currentTab={currentTab} setCurrentTab={goToTab} />
 
       <main className="main-content">
         {/* Dynamic Detail Overlay Page */}
         {selectedSector ? (
-          <SectorDetail sector={selectedSector} onBack={handleBackToMain} />
+          <SectorDetail sector={selectedSector} onBack={() => goToTab('portfolio')} />
         ) : (
           <>
             {/* TAB: Home */}
@@ -143,7 +163,7 @@ function App() {
                 <section id="services-portfolio" className="services-section band band-dark">
                   <div className="section-header">
                     <span className="section-tag"><Reveal>AGAPE CORE PORTFOLIO</Reveal></span>
-                    <h2 className="section-title"><Reveal delay={120}>High-End Finishing Sectors</Reveal></h2>
+                    <h2 className="section-title"><Reveal delay={120}>High-End Finishing Projects</Reveal></h2>
                   </div>
 
                   <div className="sectors-container">
@@ -152,7 +172,7 @@ function App() {
                         key={sector.id}
                         sector={sector}
                         index={index}
-                        onExplore={handleExploreSector}
+                        onExplore={goToProject}
                       />
                     ))}
                   </div>
@@ -160,7 +180,7 @@ function App() {
 
                 {/* Featured Projects Carousel */}
                 <div className="band band-light">
-                  <ProjectsCarousel sectors={sectorsData} onExplore={handleExploreSector} />
+                  <ProjectsCarousel sectors={sectorsData} onExplore={goToProject} />
                 </div>
 
                 {/* Trust / Stats Row */}
@@ -208,7 +228,7 @@ function App() {
                         </div>
                       </div>
                       <Magnetic>
-                        <button onClick={() => setCurrentTab('about')} className="btn-primary" style={{ marginTop: '24px' }}>
+                        <button onClick={() => goToTab('about')} className="btn-primary" style={{ marginTop: '24px' }}>
                           <span>Read Our Full Profile</span>
                           <ArrowRight size={16} />
                         </button>
@@ -229,16 +249,16 @@ function App() {
             {currentTab === 'portfolio' && (
               <section className="portfolio-tab-section">
                 <div className="section-header">
-                  <span className="section-tag"><Reveal>AGAPE PORTFOLIO GRID</Reveal></span>
-                  <h2 className="section-title"><Reveal delay={120}>Finishing Services Grid</Reveal></h2>
+                  <span className="section-tag"><Reveal>AGAPE PORTFOLIO</Reveal></span>
+                  <h2 className="section-title"><Reveal delay={120}>Our Projects</Reveal></h2>
                   <p className="section-subtitle">
-                    Select a service node below to dive into specifications, standard execution steps, and material metrics.
+                    Select a project to see its photos, scope of work and materials.
                   </p>
                 </div>
 
                 <div className="portfolio-grid-container">
                   {sectorsData.map((sector, index) => (
-                    <TiltCard key={sector.id} className="grid-sector-card" onClick={() => handleExploreSector(sector)}>
+                    <TiltCard key={sector.id} className="grid-sector-card" href={projectHref(sector)}>
                       <div className="grid-card-index">{(index + 1).toString().padStart(2, '0')}</div>
                       <h3>{sector.title}</h3>
                       <p>{sector.description.length > 110 ? sector.description.substring(0, 110) + '…' : sector.description}</p>
@@ -253,7 +273,7 @@ function App() {
                       </div>
 
                       <div className="grid-card-action">
-                        <span>Explore Specs</span>
+                        <span>View Project</span>
                         <ArrowRight size={14} />
                       </div>
                     </TiltCard>
@@ -468,9 +488,8 @@ function App() {
       </main>
 
       <Footer
-        currentTab={currentTab}
-        setCurrentTab={(tab) => { setCurrentTab(tab); setSelectedSector(null); }}
-        onExploreSector={handleExploreSector}
+        setCurrentTab={goToTab}
+        onExploreSector={goToProject}
       />
     </>
   );

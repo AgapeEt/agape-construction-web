@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Reveal from './Reveal';
 import Magnetic from './Magnetic';
+import { photo } from '../data/photos';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -94,7 +95,7 @@ export default function SectorSection({ sector, index, onExplore }) {
             onClick={() => onExplore(sector)}
             className="btn-explore-projects"
           >
-            <span>Explore Projects &amp; Specs</span>
+            <span>View Project Details</span>
             <ArrowRight size={16} />
           </button>
         </Magnetic>
@@ -107,7 +108,8 @@ export default function SectorSection({ sector, index, onExplore }) {
             {sector.image && !imgError ? (
               <div className="sector-img-parallax" ref={imgWrapRef}>
                 <img
-                  src={sector.image}
+                  {...photo(sector.image, '(max-width: 768px) 100vw, 50vw')}
+                  loading="lazy"
                   alt={sector.title}
                   className="sector-real-image"
                   onError={() => setImgError(true)}

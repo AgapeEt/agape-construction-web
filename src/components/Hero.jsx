@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import Magnetic from './Magnetic';
+import { photo } from '../data/photos';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,7 +60,15 @@ export default function Hero({ onExploreClick }) {
           key={slide.src}
           className={`hero-slide ${i === current ? 'hero-slide--active' : ''} ${i === prev ? 'hero-slide--prev' : ''}`}
         >
-          <img src={slide.src} alt={slide.label} className="hero-bg-img" />
+          {/* Only the visible slide, the one fading out and the one up next */}
+          {(i === current || i === prev || i === (current + 1) % SLIDES.length) && (
+            <img
+              {...photo(slide.src, '100vw')}
+              alt={slide.label}
+              className="hero-bg-img"
+              fetchPriority={i === current ? 'high' : 'low'}
+            />
+          )}
         </div>
       ))}
 
@@ -96,7 +105,7 @@ export default function Hero({ onExploreClick }) {
       <div className="hero-cta-bottom-right">
         <Magnetic strength={0.35}>
           <button onClick={onExploreClick} className="hero-cta-link">
-            <span>Explore Services</span>
+            <span>Explore Projects</span>
             <ArrowUpRight size={16} />
           </button>
         </Magnetic>
