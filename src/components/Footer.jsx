@@ -18,15 +18,9 @@ const LinkedinIcon = ({ size = 24, ...props }) => (
 );
 
 
-export default function Footer({ currentTab, setCurrentTab, onExploreSector }) {
+export default function Footer({ setCurrentTab, onExploreSector }) {
   const handleNavClick = (id) => {
     setCurrentTab(id);
-  };
-
-  const handleSectorClick = (sector) => {
-    // Navigate home first so SectorDetail overlay can appear
-    setCurrentTab('home');
-    if (onExploreSector) onExploreSector(sector);
   };
 
   // Show first 5 sectors in footer links
@@ -57,11 +51,11 @@ export default function Footer({ currentTab, setCurrentTab, onExploreSector }) {
         </div>
 
         <div className="footer-links-col">
-          <h3>Services Portfolio</h3>
+          <h3>Our Projects</h3>
           <ul className="footer-links-list">
             {footerSectors.map((sector) => (
               <li key={sector.id}>
-                <button onClick={() => handleSectorClick(sector)}>
+                <button onClick={() => onExploreSector(sector)}>
                   {sector.title}
                 </button>
               </li>

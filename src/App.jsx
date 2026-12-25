@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Intro from './components/Intro';
@@ -7,7 +7,16 @@ import SectorDetail from './components/SectorDetail';
 import Footer from './components/Footer';
 import { sectorsData } from './data/sectors';
 import { CONTACT } from './data/contact';
-import { Phone, Mail, MapPin, Shield, Star, Hammer, Users, Calendar, ArrowRight } from 'lucide-react';
+import { useRoute, goToTab, goToProject, projectHref } from './useRoute';
+import {
+  VISION,
+  MISSION,
+  CORE_VALUES,
+  CAPABILITIES,
+  QUALITY_POLICY,
+  QUALITY_OBJECTIVES,
+} from './data/company';
+import { Phone, Mail, MapPin, Shield, Star, Hammer, Users, Check, ArrowRight } from 'lucide-react';
 import TiltCard from './components/TiltCard';
 import ProjectsCarousel from './components/ProjectsCarousel';
 import AboutVisual from './components/AboutVisual';
@@ -21,17 +30,35 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const INTRO_KEY = 'agape-intro-seen';
+
+// Once per visit, and only on the home page — someone opening a link to a
+// particular project should land straight on it.
+const shouldSkipIntro = (tab) => {
+  if (tab !== 'home') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+  try {
+    return sessionStorage.getItem(INTRO_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
 function App() {
-  const [introDone, setIntroDone] = useState(false);
-  const [currentTab, setCurrentTab] = useState('home');
-  const [selectedSector, setSelectedSector] = useState(null);
+  const { tab: currentTab, sector: selectedSector } = useRoute();
+  const [introDone, setIntroDone] = useState(() => shouldSkipIntro(currentTab));
   const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
   const formResetTimer = useRef(null);
   const lenisRef = useRef(null);
 
-  const handleIntroComplete = () => {
+  const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
-  };
+    try {
+      sessionStorage.setItem(INTRO_KEY, '1');
+    } catch {
+      /* storage unavailable — non-fatal */
+    }
+  }, []);
 
   // Smooth inertia scrolling (Lenis)
   useEffect(() => {
@@ -67,13 +94,14 @@ function App() {
     }
   }, [currentTab, selectedSector]);
 
-  const handleExploreSector = (sector) => {
-    setSelectedSector(sector);
-  };
-
-  const handleBackToMain = () => {
-    setSelectedSector(null);
-  };
+  // Name the browser tab / history entry after the page being shown
+  useEffect(() => {
+    const page = selectedSector?.title
+      || { portfolio: 'Projects', about: 'About Us', contact: 'Contact' }[currentTab];
+    document.title = page
+      ? `${page} | Agape Construction P.L.C.`
+      : 'Agape Construction P.L.C. | Premium Building Finishing Contractor';
+  }, [currentTab, selectedSector]);
 
   const handleContactSubmit = async (e) => {
     e.preventDefault();
@@ -110,12 +138,12 @@ function App() {
       {!introDone && <Intro onComplete={handleIntroComplete} />}
       <CustomCursor />
       <div className="grain-overlay" aria-hidden="true"></div>
-      <Header currentTab={currentTab} setCurrentTab={(tab) => { setCurrentTab(tab); setSelectedSector(null); }} />
+      <Header currentTab={currentTab} setCurrentTab={goToTab} />
 
       <main className="main-content">
         {/* Dynamic Detail Overlay Page */}
         {selectedSector ? (
-          <SectorDetail sector={selectedSector} onBack={handleBackToMain} />
+          <SectorDetail sector={selectedSector} onBack={() => goToTab('portfolio')} />
         ) : (
           <>
             {/* TAB: Home */}
@@ -135,7 +163,7 @@ function App() {
                 <section id="services-portfolio" className="services-section band band-dark">
                   <div className="section-header">
                     <span className="section-tag"><Reveal>AGAPE CORE PORTFOLIO</Reveal></span>
-                    <h2 className="section-title"><Reveal delay={120}>High-End Finishing Sectors</Reveal></h2>
+                    <h2 className="section-title"><Reveal delay={120}>High-End Finishing Projects</Reveal></h2>
                   </div>
 
                   <div className="sectors-container">
@@ -144,7 +172,7 @@ function App() {
                         key={sector.id}
                         sector={sector}
                         index={index}
-                        onExplore={handleExploreSector}
+                        onExplore={goToProject}
                       />
                     ))}
                   </div>
@@ -152,7 +180,7 @@ function App() {
 
                 {/* Featured Projects Carousel */}
                 <div className="band band-light">
-                  <ProjectsCarousel sectors={sectorsData} onExplore={handleExploreSector} />
+                  <ProjectsCarousel sectors={sectorsData} onExplore={goToProject} />
                 </div>
 
                 {/* Trust / Stats Row */}
@@ -200,7 +228,7 @@ function App() {
                         </div>
                       </div>
                       <Magnetic>
-                        <button onClick={() => setCurrentTab('about')} className="btn-primary" style={{ marginTop: '24px' }}>
+                        <button onClick={() => goToTab('about')} className="btn-primary" style={{ marginTop: '24px' }}>
                           <span>Read Our Full Profile</span>
                           <ArrowRight size={16} />
                         </button>
@@ -221,16 +249,16 @@ function App() {
             {currentTab === 'portfolio' && (
               <section className="portfolio-tab-section">
                 <div className="section-header">
-                  <span className="section-tag"><Reveal>AGAPE PORTFOLIO GRID</Reveal></span>
-                  <h2 className="section-title"><Reveal delay={120}>Finishing Services Grid</Reveal></h2>
+                  <span className="section-tag"><Reveal>AGAPE PORTFOLIO</Reveal></span>
+                  <h2 className="section-title"><Reveal delay={120}>Our Projects</Reveal></h2>
                   <p className="section-subtitle">
-                    Select a service node below to dive into specifications, standard execution steps, and material metrics.
+                    Select a project to see its photos, scope of work and materials.
                   </p>
                 </div>
 
                 <div className="portfolio-grid-container">
                   {sectorsData.map((sector, index) => (
-                    <TiltCard key={sector.id} className="grid-sector-card" onClick={() => handleExploreSector(sector)}>
+                    <TiltCard key={sector.id} className="grid-sector-card" href={projectHref(sector)}>
                       <div className="grid-card-index">{(index + 1).toString().padStart(2, '0')}</div>
                       <h3>{sector.title}</h3>
                       <p>{sector.description.length > 110 ? sector.description.substring(0, 110) + '…' : sector.description}</p>
@@ -245,7 +273,7 @@ function App() {
                       </div>
 
                       <div className="grid-card-action">
-                        <span>Explore Specs</span>
+                        <span>View Project</span>
                         <ArrowRight size={14} />
                       </div>
                     </TiltCard>
@@ -267,52 +295,78 @@ function App() {
 
                 <div className="about-details-container">
                   <div className="about-card-left">
-                    <h3>Our Vision & Commitment</h3>
-                    <p>
-                      At Agape Construction P.L.C., we believe that the soul of a building is reflected in its finishes. Our team brings dedicated attention to detail, precision engineering tolerances, and a deep understanding of premium materials to every site.
-                    </p>
-                    <p>
-                      From commercial high-rises to luxury residential villas, we specialize in high-end ceiling grids, Venetian wall plaster, marble floor tiling, custom joinery fixtures, and energy-efficient building facades.
-                    </p>
-                    
-                    <div className="team-badges">
-                      <div className="team-badge-item">
-                        <Users size={24} className="gold-text" />
-                        <h4>Master Artisans</h4>
-                        <p>Fully certified painters, plasterers, and carpenters with 10+ years of onsite experience.</p>
-                      </div>
-                      <div className="team-badge-item">
-                        <Star size={24} className="gold-text" />
-                        <h4>Premium Supplies</h4>
-                        <p>Partnerships with global material manufacturers like Knauf, Mapei, and Armstrong.</p>
-                      </div>
+                    <h3>Vision</h3>
+                    <p>{VISION}</p>
+
+                    <div className="mission-block">
+                      <h4 className="about-sub-heading">Mission</h4>
+                      <ul className="mission-list">
+                        {MISSION.map((line) => (
+                          <li key={line}>
+                            <Check size={16} className="gold-text" aria-hidden="true" />
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
 
                   <div className="about-card-right">
-                    <h3>Our Core Standards</h3>
+                    <h3>Core Values</h3>
                     <ul className="standards-list">
-                      <li>
-                        <div className="std-num">01</div>
-                        <div>
-                          <h4>Level 5 Finish Level</h4>
-                          <p>We sand, coat, and prime drywall to absolute flatness, ensuring zero shadows under side-lighting.</p>
-                        </div>
-                      </li>
-                      <li>
-                        <div className="std-num">02</div>
-                        <div>
-                          <h4>Acoustic Decibel Isolation</h4>
-                          <p>All wall partitioning and ceiling drops are built with high NRC acoustic insulation parameters.</p>
-                        </div>
-                      </li>
-                      <li>
-                        <div className="std-num">03</div>
-                        <div>
-                          <h4>Safety & Code Alignment</h4>
-                          <p>Strict structural suspension anchors, class-A fire protection drywall, and eco-friendly low-VOC materials.</p>
-                        </div>
-                      </li>
+                      {CORE_VALUES.map((value, i) => (
+                        <li key={value.name}>
+                          <div className="std-num">{String(i + 1).padStart(2, '0')}</div>
+                          <div>
+                            <h4>{value.name}</h4>
+                            <p>{value.detail}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="capabilities-panel">
+                  <h3>Core Capabilities</h3>
+                  <p className="capabilities-intro">
+                    Building construction and specialist finishing services across commercial,
+                    institutional, healthcare, residential and leisure sectors.
+                  </p>
+                  <div className="capabilities-grid">
+                    {CAPABILITIES.map((column) => (
+                      <div key={column.group} className="capability-column">
+                        <h4>{column.group}</h4>
+                        <ul>
+                          {column.items.map((item) => (
+                            <li key={item}>
+                              <Check size={16} className="gold-text" aria-hidden="true" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="quality-grid">
+                  <div className="quality-card">
+                    <Shield size={24} className="gold-text" aria-hidden="true" />
+                    <h3>Quality Policy</h3>
+                    <ul>
+                      {QUALITY_POLICY.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="quality-card">
+                    <Star size={24} className="gold-text" aria-hidden="true" />
+                    <h3>Quality Objectives</h3>
+                    <ul>
+                      {QUALITY_OBJECTIVES.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -362,7 +416,7 @@ function App() {
                     <div className="license-info-card">
                       <Hammer size={24} className="gold-text" />
                       <h4>Official Licensing</h4>
-                      <p>Licensed Building Finishes & Finishing Construction Contractor. Registration No. Construction-PLC-0982-12.</p>
+                      <p>Licensed Building Finishes & Finishing Construction Contractor.</p>
                     </div>
                   </div>
 
@@ -389,16 +443,19 @@ function App() {
                         <input type="tel" id="phone" name="phone" placeholder="+251 ..." />
                       </div>
                       <div className="form-group">
-                        <label htmlFor="service">Requested Finishing Service</label>
-                        <select id="service" name="service">
-                          <option>Drywall & Plastering</option>
-                          <option>Bespoke Suspended Ceilings</option>
-                          <option>Luxury Flooring & Tiling</option>
-                          <option>Custom Joinery & Millwork</option>
-                          <option>Precision Painting & Wallcoverings</option>
-                          <option>Exterior Facades & Cladding</option>
-                          <option>Architectural Glazing & Partitions</option>
-                          <option>Architectural Lighting Channels</option>
+                        <label htmlFor="service">Requested Service</label>
+                        {/* Options come from the profile's capability list so the
+                            form can only offer work the company actually states. */}
+                        <select id="service" name="service" defaultValue="" required>
+                          <option value="" disabled>Select a service…</option>
+                          {CAPABILITIES.map((column) => (
+                            <optgroup key={column.group} label={column.group}>
+                              {column.items.map((item) => (
+                                <option key={item} value={item}>{item}</option>
+                              ))}
+                            </optgroup>
+                          ))}
+                          <option value="Other / General enquiry">Other / General enquiry</option>
                         </select>
                       </div>
                       <div className="form-group">
@@ -431,9 +488,8 @@ function App() {
       </main>
 
       <Footer
-        currentTab={currentTab}
-        setCurrentTab={(tab) => { setCurrentTab(tab); setSelectedSector(null); }}
-        onExploreSector={handleExploreSector}
+        setCurrentTab={goToTab}
+        onExploreSector={goToProject}
       />
     </>
   );

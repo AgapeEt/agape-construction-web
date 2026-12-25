@@ -7,7 +7,6 @@ export const CONTACT = {
   email: 'agapeconet@gmail.com',
   emailHref: 'mailto:agapeconet@gmail.com',
   address: 'Addis Ababa, Ethiopia',
-  licenseNumber: 'Construction-PLC-0982-12',
   facebook: 'https://facebook.com',
   linkedin: 'https://linkedin.com',
   // Web3Forms access key — submissions are emailed to the address above.

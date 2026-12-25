@@ -2,7 +2,7 @@ import { useRef } from 'react';
 
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-export default function TiltCard({ children, className, onClick }) {
+export default function TiltCard({ children, className, href }) {
   const ref = useRef(null);
 
   const onMouseMove = (e) => {
@@ -24,8 +24,8 @@ export default function TiltCard({ children, className, onClick }) {
   };
 
   return (
-    <div ref={ref} className={className} onClick={onClick} onMouseMove={onMouseMove} onMouseLeave={onMouseLeave}>
+    <a ref={ref} className={className} href={href} onMouseMove={onMouseMove} onMouseLeave={onMouseLeave}>
       {children}
-    </div>
+    </a>
   );
 }

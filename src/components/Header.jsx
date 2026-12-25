@@ -3,28 +3,31 @@ import { flushSync } from 'react-dom';
 import { Menu, X, Phone, Sun, Moon } from 'lucide-react';
 import { CONTACT } from '../data/contact';
 
+// Bumped from the old 'theme' key: that one was written on every mount, so
+// visitors who never touched the toggle had a colour silently stored and
+// would keep overriding the dark default. Only an explicit toggle writes this.
+const THEME_KEY = 'agape-theme';
+
 export default function Header({ currentTab, setCurrentTab }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  // Initialise from the attribute the inline index.html script already set.
+  // Dark is the CSS default (see :root in index.css) and needs no attribute
+  // at all — only bright mode is opt-in, marked by data-theme="light". This
+  // means the page is guaranteed dark unless a script explicitly, successfully
+  // requests light; there is no failure mode that leaves it accidentally light.
   const [theme, setTheme] = useState(
-    () => document.documentElement.getAttribute('data-theme') || 'light'
+    () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark')
   );
 
   useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
     } else {
       document.documentElement.removeAttribute('data-theme');
     }
     // Keep mobile browser chrome in step with the page background
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#16171b' : '#f4f5f7');
-    try {
-      localStorage.setItem('theme', theme);
-    } catch {
-      /* storage unavailable — non-fatal */
-    }
   }, [theme]);
 
   useEffect(() => {
@@ -37,8 +40,8 @@ export default function Header({ currentTab, setCurrentTab }) {
   // Applies the theme to the DOM immediately — the useEffect above also
   // does this, but effects run too late for the view-transition snapshot.
   const applyThemeNow = (t) => {
-    if (t === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
+    if (t === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
     } else {
       document.documentElement.removeAttribute('data-theme');
     }
@@ -47,6 +50,14 @@ export default function Header({ currentTab, setCurrentTab }) {
   const toggleTheme = (e) => {
     const next = theme === 'dark' ? 'light' : 'dark';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Persist here rather than in the effect above, so the stored value only
+    // ever reflects a deliberate choice.
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* storage unavailable — non-fatal */
+    }
 
     // Fallback: instant swap where View Transitions aren't supported
     if (!document.startViewTransition || reduce) {

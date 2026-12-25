@@ -1,28 +1,9 @@
 
 :root {
-  /* Bright mode (default) — Grey / White theme, slate accent on light surfaces */
-  color-scheme: light;
-  --primary: #3f4651;
-  --primary-hover: #2b313b;
-  --primary-rgb: 63, 70, 81;
-  --bg-dark: #f4f5f7;        /* page background (light) + primary-button text */
-  --bg-card: #ffffff;        /* card surfaces */
-  --bg-card-hover: #eef0f3;
-  --text-white: #1b1d21;     /* primary text (now dark) */
-  --text-muted: #5f6573;     /* muted grey text */
-  --border-color: #d9dce2;   /* light grey borders */
-  --gold-glow: rgba(var(--primary-rgb), 0.18);
-  --band-light-bg: #eef0f4;  /* offwhite section band */
-  --band-dark-bg: #1c1d21;   /* charcoal section band */
-  --hero-sky: linear-gradient(165deg, #ffffff 0%, #eef0f3 45%, #e6e9ee 100%);
-  --emblem-brightness: 0.5;
-  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow: 0 10px 30px -10px rgba(20, 22, 28, 0.18);
-}
-
-/* Dark mode — flips the whole palette + band/hero tones */
-[data-theme="dark"] {
+  /* Dark mode is the unconditional default — these values apply with no
+     attribute needed, so the page can never render light-by-accident from
+     a script that fails to run, runs late, or gets its attribute stomped
+     by a hosting frame. Bright mode below is the opt-in exception. */
   color-scheme: dark;
   --primary: #cdd2db;
   --primary-hover: #e6e9ee;
@@ -36,9 +17,35 @@
   --gold-glow: rgba(var(--primary-rgb), 0.18);
   --band-light-bg: #1e2026;  /* lighter dark stripe */
   --band-dark-bg: #121317;   /* deeper dark stripe */
+  --footer-bg: #17181c;
+  --footer-border: #3a3c43;
   --hero-sky: linear-gradient(165deg, #1b1d22 0%, #16171b 50%, #101116 100%);
   --emblem-brightness: 1.6;
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Bright mode — opt-in only, via the header toggle */
+[data-theme="light"] {
+  color-scheme: light;
+  --primary: #3f4651;
+  --primary-hover: #2b313b;
+  --primary-rgb: 63, 70, 81;
+  --bg-dark: #f4f5f7;        /* page background (light) + primary-button text */
+  --bg-card: #ffffff;        /* card surfaces */
+  --bg-card-hover: #eef0f3;
+  --text-white: #1b1d21;     /* primary text (now dark) */
+  --text-muted: #5f6573;     /* muted grey text */
+  --border-color: #d9dce2;   /* light grey borders */
+  --gold-glow: rgba(var(--primary-rgb), 0.18);
+  --band-light-bg: #eef0f4;  /* offwhite section band */
+  --band-dark-bg: #e4e7ec;   /* contrast band — deeper offwhite in bright mode */
+  --footer-bg: #e9ecf1;      /* footer surface */
+  --footer-border: #d9dce2;
+  --hero-sky: linear-gradient(165deg, #ffffff 0%, #eef0f3 45%, #e6e9ee 100%);
+  --emblem-brightness: 0.5;
+  --shadow: 0 10px 30px -10px rgba(20, 22, 28, 0.18);
 }
 
 /* Smooth the swap between modes */
@@ -78,6 +85,12 @@ html {
 
 body {
   overflow-x: hidden;
+  /* Paint the page ground on <body> as well as <html>. A transparent body
+     lets whatever is behind it show through — an embedding frame paints its
+     own background there and it covers the html paint entirely, which reads
+     as the site "still being white" no matter what the palette says. */
+  background-color: var(--bg-dark);
+  color: var(--text-white);
 }
 
 #root {
@@ -511,6 +524,22 @@ button {
 .intro-w2 { left: 34vw; top: 46vh; }
 .intro-w3 { left: 56vw; top: 46vh; }
 .intro-orange { color: rgba(255,120,30,1); }
+
+.intro-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.intro-skip:hover { background: rgba(255, 255, 255, 0.12); }
 
 /* Phase 3 — gathered top-left */
 .intro-gathered {
@@ -1222,6 +1251,11 @@ button {
   transition: var(--transition);
 }
 
+.grid-sector-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
 .grid-sector-card:hover {
   border-color: var(--primary);
   transform: translateY(-4px);
@@ -1402,6 +1436,137 @@ button {
 .standards-list p {
   font-size: 16px;
   margin-bottom: 0;
+}
+
+/* ── About: mission, capabilities and quality blocks ── */
+
+.about-sub-heading {
+  font-size: 20px;
+  color: var(--text-white);
+  margin-bottom: 16px;
+}
+
+.mission-block {
+  margin-top: 32px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 24px;
+}
+
+/* Shared bullet treatment for the mission and capability lists */
+.mission-list,
+.capability-column ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mission-list li,
+.capability-column li {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.mission-list svg,
+.capability-column svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.capabilities-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 40px;
+  margin-top: 48px;
+}
+
+.capabilities-panel h3 {
+  font-size: 26px;
+  color: var(--text-white);
+  margin-bottom: 12px;
+}
+
+.capabilities-intro {
+  font-size: 17px;
+  margin-bottom: 32px;
+  max-width: 70ch;
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 32px;
+}
+
+.capability-column h4 {
+  font-size: 19px;
+  color: var(--text-white);
+  margin-bottom: 20px;
+}
+
+.quality-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.quality-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 40px;
+}
+
+.quality-card h3 {
+  font-size: 24px;
+  color: var(--text-white);
+  margin: 16px 0 20px;
+}
+
+.quality-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Numeral-free marker keeps these reading as policy statements, not steps */
+.quality-card li {
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: 18px;
+  position: relative;
+}
+
+.quality-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .capabilities-grid,
+  .quality-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .capabilities-panel,
+  .quality-card {
+    padding: 28px;
+  }
 }
 
 /* Contact Tab Section */
@@ -2098,16 +2263,15 @@ button {
 
 /* Site Footer — charcoal band to complete the alternation */
 .site-footer {
-  --primary: #cdd2db;
-  --primary-hover: #e6e9ee;
-  --primary-rgb: 205, 210, 219;
-  --bg-card: #26282d;
-  --text-white: #f4f5f7;
-  --text-muted: #b4b9c3;
-  --border-color: #3a3c43;
-  background-color: #17181c;
-  border-top: 1px solid #3a3c43;
+  background-color: var(--footer-bg);
+  border-top: 1px solid var(--footer-border);
+  color: var(--text-white);
   padding: 80px 24px 30px;
+}
+
+:root:not([data-theme="light"]) .site-footer {
+  --bg-card: #26282d;
+  --border-color: #3a3c43;
 }
 
 .footer-top {
@@ -2352,20 +2516,22 @@ button {
   background-color: var(--band-dark-bg);
 }
 
-/* Dark band — invert the palette via scoped custom properties */
+/* Contrast band — a tonal step away from the surrounding page rather
+   than a fixed charcoal, so it follows the active theme: dark text on a
+   deeper offwhite in bright mode, and a deeper dark in dark mode. */
 .band-dark {
-  --primary: #cdd2db;
-  --primary-hover: #e6e9ee;
-  --primary-rgb: 205, 210, 219;
-  --bg-dark: #1c1d21;
+  color: var(--text-white);
+}
+
+/* In dark mode (the default) the band lifts its surfaces slightly off the
+   page so the alternating rhythm stays readable. Gated on "not explicitly
+   light" rather than a "dark" attribute, since dark has no attribute of
+   its own — it's what happens when nothing overrides the :root default. */
+:root:not([data-theme="light"]) .band-dark {
   --bg-card: #26282d;
   --bg-card-hover: #2f3137;
-  --text-white: #f4f5f7;
-  --text-muted: #b4b9c3;
   --border-color: #3a3c43;
-  --gold-glow: rgba(205, 210, 219, 0.18);
   --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
-  color: var(--text-white);
 }
 
 

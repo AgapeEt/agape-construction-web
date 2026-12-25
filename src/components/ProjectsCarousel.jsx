@@ -2,6 +2,7 @@ import { useRef, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Reveal from './Reveal';
+import { photo } from '../data/photos';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,7 +91,7 @@ export default function ProjectsCarousel({ sectors, onExplore }) {
               >
                 <span className="hg-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <div className="hg-img-wrap">
-                  <img src={sector.image} alt={sector.title} className="hg-img" loading="lazy" />
+                  <img {...photo(sector.image, '(max-width: 768px) 80vw, 45vw')} alt={sector.title} className="hg-img" loading="lazy" />
                 </div>
                 <figcaption className="hg-caption">
                   <h3 className="hg-title">{sector.title}</h3>
